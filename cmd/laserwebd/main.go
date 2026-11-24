@@ -83,6 +83,7 @@ func parseConfig(arguments []string) (config, error) {
 	flags.Uint64Var(&cfg.maxDataIn, "max-data-in", defaultMaxDataIn, "physical mode: maximum bytes per logical request")
 	flags.Uint64Var(&cfg.physicalReadBytes, "physical-read-bytes", 0, "physical mode: split logical READs into this many bytes per drive command (0 disables)")
 	flags.StringVar(&cfg.drive.ByIDPath, "drive-by-id", "", "physical mode: exact /dev/disk/by-id name")
+	flags.StringVar(&cfg.drive.BSGPath, "drive-bsg", "", "physical mode: exact /dev/bsg/H:C:T:L node, for kernels without sr/sg (ChromeOS Linux)")
 	flags.StringVar(&cfg.drive.Vendor, "drive-vendor", "", "physical mode: optional exact sysfs vendor")
 	flags.StringVar(&cfg.drive.Model, "drive-model", "", "physical mode: optional exact sysfs model")
 	flags.StringVar(&cfg.drive.Revision, "drive-revision", "", "physical mode: optional exact sysfs revision")
@@ -99,7 +100,7 @@ func parseConfig(arguments []string) (config, error) {
 	devMediaFlag := false
 	flags.Visit(func(candidate *flag.Flag) {
 		switch candidate.Name {
-		case "max-data-in", "physical-read-bytes", "drive-by-id", "drive-vendor", "drive-model", "drive-revision", "drive-sysfs":
+		case "max-data-in", "physical-read-bytes", "drive-by-id", "drive-bsg", "drive-vendor", "drive-model", "drive-revision", "drive-sysfs":
 			physicalFlag = true
 		case "dev-image":
 			devImageFlag = true
@@ -112,8 +113,8 @@ func parseConfig(arguments []string) (config, error) {
 	if cfg.trustedHomeAutoPair && cfg.pairCodeSet {
 		return config{}, errors.New("-trusted-home-auto-pair and -pair-code are mutually exclusive")
 	}
-	if cfg.drive.ByIDPath == "" && physicalFlag {
-		return config{}, errors.New("physical-drive flags require a nonempty -drive-by-id")
+	if !cfg.drive.Physical() && physicalFlag {
+		return config{}, errors.New("physical-drive flags require a nonempty -drive-by-id or -drive-bsg")
 	}
 	if devImageFlag && cfg.devImage == "" {
 		return config{}, errors.New("-dev-image requires a nonempty path")
@@ -124,8 +125,8 @@ func parseConfig(arguments []string) (config, error) {
 	if devMediaFlag && cfg.devImage == "" {
 		return config{}, errors.New("-dev-media requires -dev-image")
 	}
-	if cfg.devImage != "" && cfg.drive.ByIDPath != "" {
-		return config{}, errors.New("-dev-image and -drive-by-id are mutually exclusive")
+	if cfg.devImage != "" && cfg.drive.Physical() {
+		return config{}, errors.New("-dev-image and a physical drive are mutually exclusive")
 	}
 	return cfg, nil
 }
@@ -151,7 +152,7 @@ func run(cfg config) error {
 		Backend: "fake", Vendor: "LASERWEB", Model: "DETERMINISTIC FAKE",
 		MaxDataInBytes: maxDataIn, Fake: true,
 	}
-	if cfg.drive.ByIDPath == "" {
+	if !cfg.drive.Physical() {
 		generation, err = randomGeneration()
 		if err != nil {
 			return err
@@ -312,7 +313,7 @@ func validateConfig(cfg *config) error {
 	if cfg.pairCode != "" && (len(cfg.pairCode) < 16 || len(cfg.pairCode) > 128) {
 		return errors.New("explicit pairing code must contain 16 to 128 characters")
 	}
-	if cfg.devImage != "" && cfg.drive.ByIDPath != "" {
+	if cfg.devImage != "" && cfg.drive.Physical() {
 		return errors.New("-dev-image and -drive-by-id are mutually exclusive")
 	}
 	if cfg.devMedia == "" {
@@ -377,7 +378,7 @@ func validateConfig(cfg *config) error {
 			return errors.New("TLS mode requires both -tls-cert and -tls-key")
 		}
 	}
-	if cfg.drive.ByIDPath != "" {
+	if cfg.drive.Physical() {
 		if err := deviceidentity.ValidateConfigured(cfg.drive); err != nil {
 			return err
 		}
@@ -442,7 +443,11 @@ func openPhysicalDrive(config deviceidentity.ConfiguredDrive) (*sgio.Device, dev
 	if err != nil {
 		return nil, deviceidentity.Identity{}, fmt.Errorf("open configured optical drive: %w", err)
 	}
-	device, err := sgio.Adopt(file)
+	adopt := sgio.Adopt
+	if config.BSGPath != "" {
+		adopt = sgio.AdoptBSG
+	}
+	device, err := adopt(file)
 	if err != nil {
 		return nil, deviceidentity.Identity{}, fmt.Errorf("adopt configured optical drive: %w", err)
 	}

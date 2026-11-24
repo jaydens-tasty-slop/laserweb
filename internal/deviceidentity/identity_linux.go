@@ -109,7 +109,11 @@ type Identity struct {
 // ASCII space/tab padding and the sysfs trailing newline are removed. The by-id
 // name itself is opaque and is never parsed as a serial number.
 type ConfiguredDrive struct {
-	ByIDPath  string
+	ByIDPath string
+	// BSGPath, used instead of ByIDPath, names an exact /dev/bsg/H:C:T:L node
+	// for kernels that expose the drive with neither sr nor sg (ChromeOS's
+	// Linux container). See OpenConfigured.
+	BSGPath   string
 	Vendor    string
 	Model     string
 	Revision  string
@@ -120,6 +124,15 @@ type ConfiguredDrive struct {
 // touching /dev or /sys. OpenConfigured repeats this validation before it
 // resolves or opens anything.
 func ValidateConfigured(config ConfiguredDrive) error {
+	if config.BSGPath != "" {
+		if config.ByIDPath != "" {
+			return fmt.Errorf("%w: by-id and bsg paths are mutually exclusive", ErrConfiguredPath)
+		}
+		if _, ok := exactBSGPath(config.BSGPath); !ok {
+			return ErrConfiguredPath
+		}
+		return validateConstraints(config)
+	}
 	if _, ok := exactByIDPath(config.ByIDPath); !ok {
 		return ErrConfiguredPath
 	}
@@ -215,6 +228,9 @@ func (r *Resolver) Resolve(path string) (Identity, error) {
 // returns no descriptor unless the complete before/after identity is equal.
 // The caller owns the returned file.
 func (r *Resolver) OpenConfigured(config ConfiguredDrive) (*os.File, Identity, error) {
+	if config.BSGPath != "" {
+		return r.openBSG(config)
+	}
 	before, err := r.resolveConfigured(config)
 	if err != nil {
 		return nil, Identity{}, err

@@ -86,6 +86,7 @@ type requestStorage struct {
 var retainedOrphans struct {
 	sync.Mutex
 	requests []*requestStorage
+	v4       []*requestStorageV4
 }
 
 // Device owns one already-verified /dev/sgN descriptor. Execute and Close are
@@ -97,6 +98,7 @@ type Device struct {
 	closed      bool
 	quarantined bool
 	orphanErrno uint32
+	bsg         bool
 }
 
 // Open opens an exact, non-symlink /dev/sgN character node read-only and
@@ -212,6 +214,9 @@ func (d *Device) ExecuteWithTimeout(command scsi.Command, timeoutMS uint32) scsi
 	}
 	if !command.ValidForExecution() || timeoutMS == 0 || timeoutMS > command.TimeoutMS {
 		return failed(scsi.TransportFailureIOCTL, syscall.EINVAL)
+	}
+	if d.bsg {
+		return d.executeV4Locked(command, timeoutMS)
 	}
 
 	storage := newRequest(command)
