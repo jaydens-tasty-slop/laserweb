@@ -18,6 +18,10 @@ are not included, but it seems likely that they could be added in very easily.
 This was created as part of a filing for [Optical Endgame](https://opticalendgame.jayd.ml),
 an advocacy project pushing for reasonable bypass of disc drm.
 
+## Demo Video
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/M2-owak_3Cs?si=nNpBS4iraaPap_m9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 > **COGNITOHAZARD WARNING:** The rest of this README was written by a robot. Beware!
 
 Browser-based player for unencrypted DVD and Blu-ray discs.
