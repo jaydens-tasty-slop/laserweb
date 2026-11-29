@@ -1,4 +1,17 @@
-# LASERWEB
+# LASERWEB - Play unancrypted 4K UHD, Blu-Ray, and DVD in your browser
+
+This is a little proof of concept showing that you can in fact play optical media
+from a web browser. There is no re-encoding here, the device with the disc drive
+can be as underpowered as an RPI Model B 512mb, since all it is doing is 
+acting as an SCSI proxy.
+
+Note that this project can only play unencrypted discs, `libdvdcss` and `libaacs` 
+are not included, but it seems likely that they could be added in very easily.
+
+This was created as part of a filing for [Optical Endgame](https://opticalendgame.jayd.ml),
+an advocacy project pushing for reasonable bypass of disc drm.
+
+> **COGNITOHAZARD WARNING:** The rest of this README was written by a robot. Beware!
 
 Browser-based player for unencrypted DVD and Blu-ray discs.
 
