@@ -18,9 +18,22 @@ are not included, but it seems likely that they could be added in very easily.
 This was created as part of a filing for [Optical Endgame](https://opticalendgame.jayd.ml),
 an advocacy project pushing for reasonable bypass of disc drm.
 
-## Demo Video
+## [Here is a demo video showing it off playing on a bunch of platforms!](https://youtu.be/M2-owak_3Cs)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/M2-owak_3Cs?si=nNpBS4iraaPap_m9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+### [Blog Post](https://jayd.ml/2026/11/29/laserweb-playing-4k-uhd-in-browser.html) here
+
+Laserweb has been tested with:
+- DVD
+- H.264 Blu-ray at 1080p
+- 4K UHD Blu-ray
+
+On:
+- Chrome and Firefox (note that on Linux, you may have to do hackery to enable 
+  H.265 decoding)
+- On Linux, Windows 10, ChromeOS, MacOS
+- On a 9 year old Galaxy Tab S3 running Android
+- iPhone 12 on iOS 27
+- Moto G 2021 running latest LineageOS
 
 > **COGNITOHAZARD WARNING:** The rest of this README was written by a robot. Beware!
 
