@@ -382,8 +382,8 @@ func TestRandomIdentifiers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(code) != 16 {
-		t.Fatalf("pair code length = %d, want 16", len(code))
+	if len(code) != 5 {
+		t.Fatalf("pair code length = %d, want 5", len(code))
 	}
 	if _, err := base32.StdEncoding.WithPadding(base32.NoPadding).DecodeString(code); err != nil {
 		t.Fatalf("pair code is not unpadded base32: %v", err)

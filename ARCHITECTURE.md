@@ -55,7 +55,9 @@ BD-J markers. A protected or unknown disc is refused.
 
 A browser is admitted with a one-use pairing code printed by `laserwebd` (or
 without one when `laserwebd` runs with `-trusted-home-auto-pair`, as the `make`
-run targets do) and receives a memory-only session. To play, the session takes the drive's exclusive lease and opens the
+run targets do) and receives a memory-only session. The generated code is five
+base32 characters (24 random bits), matched without regard to case; it is single
+use, limited to five attempts a minute, and expires in five minutes. To play, the session takes the drive's exclusive lease and opens the
 WebSocket with a one-use ticket. Only one session holds a drive at a time, so
 one display plays from it. Any other browser gets `drive_busy`; its **Take
 control** action revokes the current lease and socket before acquiring the

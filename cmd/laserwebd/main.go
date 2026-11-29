@@ -450,7 +450,9 @@ func openPhysicalDrive(config deviceidentity.ConfiguredDrive) (*sgio.Device, dev
 }
 
 func randomPairCode() (string, error) {
-	raw := make([]byte, 10)
+	// Three random bytes: five base32 characters, quick to type on the host
+	// console. The code is single use, rate limited, and expires (internal/control).
+	raw := make([]byte, 3)
 	if _, err := rand.Read(raw); err != nil {
 		return "", fmt.Errorf("create pairing code: %w", err)
 	}
