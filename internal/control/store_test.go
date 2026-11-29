@@ -420,6 +420,24 @@ func TestPairCodeExpiresAtBoundary(t *testing.T) {
 	}
 }
 
+func TestPairAcceptsCaseFoldedCodeOnce(t *testing.T) {
+	store, _ := newTestStore(t, func(options *Options) {
+		options.PairCode = "CZIFA"
+	})
+	if _, err := store.Pair("WRONG"); !errors.Is(err, ErrPairing) {
+		t.Fatalf("Pair(wrong code) error = %v, want %v", err, ErrPairing)
+	}
+	if !store.pairUnused {
+		t.Fatal("a wrong code marked the code used")
+	}
+	if _, err := store.Pair("  czifa "); err != nil {
+		t.Fatalf("Pair(lower-case code with spaces) error = %v, want nil", err)
+	}
+	if _, err := store.Pair("CZIFA"); !errors.Is(err, ErrPairing) {
+		t.Fatalf("Pair(reused code) error = %v, want %v", err, ErrPairing)
+	}
+}
+
 func TestAcquireOwnershipRenewalAndExpiry(t *testing.T) {
 	store, clock := newTestStore(t, nil)
 	session := pairTestSession(t, store)

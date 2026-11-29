@@ -921,7 +921,13 @@ select:focus-visible {
   gap: .55rem;
 }
 
+.pairing-refused {
+  color: #ff8a80;
+  font-weight: 600;
+}
+
 #pair-code {
+  text-transform: uppercase;
   width: 100%;
   min-height: 3rem;
   padding: .7rem .85rem;

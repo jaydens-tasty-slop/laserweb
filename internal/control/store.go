@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
 	"sync"
 	"time"
 )
@@ -106,7 +107,10 @@ type takeoverRecord struct {
 type Store struct {
 	mu sync.Mutex
 
-	pairHash   [sha256.Size]byte
+	pairHash [sha256.Size]byte
+	// pairFolded hashes the upper-cased code, so a generated base32 code typed
+	// in lower case on a laptop keyboard still matches.
+	pairFolded [sha256.Size]byte
 	pairUnused bool
 	pairExpiry time.Time
 	origin     string
@@ -153,6 +157,7 @@ func New(options Options) (*Store, error) {
 
 	return &Store{
 		pairHash:   sha256.Sum256([]byte(options.PairCode)),
+		pairFolded: sha256.Sum256([]byte(strings.ToUpper(options.PairCode))),
 		pairUnused: true,
 		pairExpiry: now.Add(options.PairTTL),
 		origin:     options.Origin,
@@ -174,7 +179,10 @@ func (s *Store) Pair(code string) (Session, error) {
 	defer s.mu.Unlock()
 
 	candidate := sha256.Sum256([]byte(code))
-	if !s.pairUnused || !s.now().Before(s.pairExpiry) || subtle.ConstantTimeCompare(candidate[:], s.pairHash[:]) != 1 {
+	folded := sha256.Sum256([]byte(strings.ToUpper(strings.TrimSpace(code))))
+	match := subtle.ConstantTimeCompare(candidate[:], s.pairHash[:]) |
+		subtle.ConstantTimeCompare(folded[:], s.pairFolded[:])
+	if !s.pairUnused || !s.now().Before(s.pairExpiry) || match != 1 {
 		return Session{}, ErrPairing
 	}
 	session, err := s.createSessionLocked()

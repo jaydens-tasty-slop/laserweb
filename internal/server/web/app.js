@@ -3798,6 +3798,17 @@ function selectTitle(title) {
   showPlayerControls();
 }
 
+// A refused code must be visible on the pairing card, not only in the hidden
+// diagnostics log, so the user knows the browser was not admitted.
+function showPairingRefusal(refused) {
+  const copy = document.querySelector("#pairing-copy");
+  if (!copy) return;
+  copy.textContent = refused
+    ? "Code not accepted. This browser is not paired. Enter the current one-use code shown by LASERWEB."
+    : "Enter the one-use code shown by LASERWEB.";
+  copy.classList?.toggle("pairing-refused", refused);
+}
+
 document.querySelector("#pair-form").addEventListener("submit", async event => {
   event.preventDefault();
   if (state.pairingInFlight) return;
@@ -3815,15 +3826,19 @@ document.querySelector("#pair-form").addEventListener("submit", async event => {
   state.authEpoch = authEpoch;
   try {
     const response = await api("/api/v1/pair", {
-      method: "POST", body: JSON.stringify({ code: pairCode.value }),
+      method: "POST", body: JSON.stringify({ code: pairCode.value.trim() }),
     });
     if (state.authEpoch !== authEpoch) return;
+    showPairingRefusal(false);
     acceptBrowserSession(response);
     await discover({ autoplay: true });
     if (state.authEpoch !== authEpoch) return;
     log("paired");
   } catch (error) {
-    if (state.authEpoch === authEpoch) log("pairing failed", { error: error.message });
+    if (state.authEpoch === authEpoch) {
+      log("pairing failed", { error: error.message });
+      showPairingRefusal(true);
+    }
   } finally {
     state.pairingInFlight = false;
   }
