@@ -35,6 +35,10 @@ make dist                                 # static laserwebd, linux-amd64 and li
 make extension                            # dist/laserweb-folder-player/ and .zip
 ```
 
+Each push to `master` publishes a beta release with the `laserwebd` binaries,
+the web client, the extension, and the third-party sources; see
+[Releases](https://github.com/jaydens-tasty-slop/laserweb/releases).
+
 To install the extension, open `chrome://extensions`, turn on Developer mode,
 choose **Load unpacked**, and select `dist/laserweb-folder-player/`. Run
 `make help` for LAN (HTTPS) targets and options, and see `deploy/systemd/` for

@@ -32,6 +32,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -72,3 +74,27 @@ jobs:
           name: laserweb-third-party-sources
           path: dist/laserweb-third-party-sources.tar.xz
           if-no-files-found: error
+      - name: Publish a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="beta-${GITHUB_RUN_NUMBER}"
+          files=(
+            dist/laserwebd-linux-amd64
+            dist/laserwebd-linux-armv6
+            dist/SHA256SUMS.laserwebd
+            dist/laserweb-web.tar.gz
+            dist/laserweb-folder-player.zip
+            dist/laserweb-third-party-sources.tar.xz
+          )
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # A re-run of the same workflow run replaces its assets.
+            gh release upload "$tag" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "Beta build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})" \
+              --notes "Beta software: expect bugs and breaking changes. Automated build of ${GITHUB_SHA} from master: laserwebd for linux-amd64 and linux-armv6 (with SHA-256 sums), the web client, the ChromeOS folder-player extension, and the source of the bundled third-party libraries with LASERWEB's patches."
+          fi
