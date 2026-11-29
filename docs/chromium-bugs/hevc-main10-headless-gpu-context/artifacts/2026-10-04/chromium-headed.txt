@@ -1,0 +1,19 @@
+[395969:395969:1004/111254.197343:WARNING:ui/ozone/platform/wayland/common/wayland_object.cc:119] Binding to wl_shm version 1 but version 2 is available.
+[395969:395969:1004/111254.197387:WARNING:ui/ozone/platform/wayland/common/wayland_object.cc:119] Binding to zwp_pointer_gestures_v1 version 1 but version 3 is available.
+[395969:395969:1004/111254.197414:WARNING:ui/ozone/platform/wayland/common/wayland_object.cc:119] Binding to wp_cursor_shape_manager_v1 version 1 but version 2 is available.
+[395969:395969:1004/111254.197435:WARNING:ui/ozone/platform/wayland/common/wayland_object.cc:119] Binding to org_kde_kwin_appmenu_manager version 1 but version 2 is available.
+[395969:395969:1004/111254.197479:WARNING:ui/ozone/platform/wayland/common/wayland_object.cc:119] Binding to wp_color_manager_v1 version 1 but version 2 is available.
+[395969:395969:1004/111254.197496:WARNING:ui/ozone/platform/wayland/common/wayland_object.cc:119] Binding to zwp_linux_dmabuf_v1 version 4 but version 5 is available.
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+[395969:395969:1004/111254.410536:WARNING:chrome/browser/signin/account_consistency_mode_manager.cc:74] Desktop Identity Consistency cannot be enabled as no OAuth client ID and client secret have been configured.
+[396022:396022:1004/111254.419255:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[395969:395969:1004/111254.440760:WARNING:ui/ozone/platform/wayland/host/wayland_surface.cc:170] Server doesn't support zcr_alpha_compositing_v1.
+[395969:395969:1004/111254.440767:WARNING:ui/ozone/platform/wayland/host/wayland_surface.cc:185] Server doesn't support overlay_prioritizer.
+[395969:395969:1004/111254.523555:WARNING:components/dbus/xdg/portal.cc:126] Failed to register with org.freedesktop.host.portal.Registry
+[396022:396145:1004/111254.608626:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:609] Initialize(): config: codec: hevc, profile: hevc main 10, level: not available, alpha_mode: is_opaque, coded size: [3840,2160], visible rect: [0,0,3840,2160], natural size: [3840,2160], has extra data: false, encryption scheme: Unencrypted, rotation: 0°, flipped: 0, color space: {primaries:BT709, transfer:BT709, matrix:BT709, range:LIMITED}, spatial format: [projection_type: none, stereo_mode: mono]
+[396022:396159:1004/111254.608722:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:136] VaapiVideoDecoder(): 
+[396022:396159:1004/111254.613876:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:641] ApplyResolutionChange(): 
+[396022:396159:1004/111254.613924:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:669] ApplyResolutionChangeWithScreenSizes(): 
+[396022:396159:1004/111254.613978:VERBOSE1:media/gpu/chromeos/video_decoder_pipeline.cc:1225] PickDecoderOutputFormat(): Initializing frame pool with up to 23 VideoFrames. No ImageProcessor needed.
+[396022:396145:1004/111254.680303:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:609] Initialize(): config: codec: hevc, profile: hevc main 10, level: not available, alpha_mode: is_opaque, coded size: [3840,2160], visible rect: [0,0,3840,2160], natural size: [3840,2160], has extra data: false, encryption scheme: Unencrypted, rotation: 0°, flipped: 0, color space: {primaries:BT709, transfer:BT709, matrix:BT709, range:LIMITED}, spatial format: [projection_type: none, stereo_mode: mono]
+[396022:396159:1004/111254.685878:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:144] ~VaapiVideoDecoder(): 

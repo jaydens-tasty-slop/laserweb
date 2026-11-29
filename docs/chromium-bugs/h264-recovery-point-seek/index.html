@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>H.264 recovery repro: running</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 2rem auto; max-width: 72rem; padding: 0 1rem; }
+    pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Chromium H.264 recovery-point probe</h1>
+  <p>
+    Generated black frames only. The default submits every access unit; the
+    control omits the two post-recovery open-GOP leading pictures.
+  </p>
+  <nav>
+    <a href="?">Run failure case</a>
+    <a href="?drop=1%2C2">Run filtered control</a>
+    <a href="?hardware=prefer-software">Run with software preference</a>
+  </nav>
+  <pre id="result">running…</pre>
+  <script type="module" src="probe.mjs"></script>
+</body>
+</html>

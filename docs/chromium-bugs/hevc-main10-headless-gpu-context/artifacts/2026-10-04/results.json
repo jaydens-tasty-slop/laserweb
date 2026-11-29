@@ -1,0 +1,1994 @@
+{
+  "repeatRuns": [
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 17,
+      "outputs": 10,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        }
+      ],
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:06.769212+00:00",
+      "iteration": 1
+    },
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 18,
+      "outputs": 8,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        }
+      ],
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:07.658376+00:00",
+      "iteration": 2
+    },
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 17,
+      "outputs": 9,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        }
+      ],
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:08.552282+00:00",
+      "iteration": 3
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 24,
+      "outputs": 24,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 625000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 583333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 541666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 750000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 708333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 666666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 875000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 833333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 791666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 958333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 916666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        }
+      ],
+      "failure": null,
+      "flush": "ok",
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:09.680759+00:00",
+      "iteration": 1
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 24,
+      "outputs": 24,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 625000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 583333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 541666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 750000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 708333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 666666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 875000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 833333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 791666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 958333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 916666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        }
+      ],
+      "failure": null,
+      "flush": "ok",
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:10.803133+00:00",
+      "iteration": 2
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 24,
+      "outputs": 24,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 625000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 583333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 541666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 750000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 708333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 666666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 875000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 833333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 791666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 958333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 916666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        }
+      ],
+      "failure": null,
+      "flush": "ok",
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:11.901657+00:00",
+      "iteration": 3
+    },
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 19,
+      "outputs": 13,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        }
+      ],
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:12.745649+00:00",
+      "iteration": 1
+    },
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 18,
+      "outputs": 12,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        }
+      ],
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:13.597045+00:00",
+      "iteration": 2
+    },
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 17,
+      "outputs": 10,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": "BGRA"
+        }
+      ],
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:14.418539+00:00",
+      "iteration": 3
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 24,
+      "outputs": 24,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 625000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 583333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 541666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 750000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 708333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 666666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 875000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 833333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 791666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 958333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 916666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        }
+      ],
+      "failure": null,
+      "flush": "ok",
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:15.471443+00:00",
+      "iteration": 1
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 24,
+      "outputs": 24,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 625000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 583333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 541666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 750000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 708333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 666666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 875000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 833333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 791666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 958333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 916666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        }
+      ],
+      "failure": null,
+      "flush": "ok",
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:16.538851+00:00",
+      "iteration": 2
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hev1.2.4.H153.90",
+        "codedWidth": 3840,
+        "codedHeight": 2160,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hev1.2.4.H153.90",
+          "codedHeight": 2160,
+          "codedWidth": 3840,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 6675,
+      "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+      "submitted": 24,
+      "outputs": 24,
+      "outputFrames": [
+        {
+          "timestamp": 0,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 125000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 83333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 41666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 250000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 208333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 166666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 375000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 333333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 291666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 500000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 458333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 416666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 625000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 583333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 541666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 750000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 708333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 666666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 875000,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 833333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 791666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 958333,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        },
+        {
+          "timestamp": 916666,
+          "codedWidth": 3840,
+          "codedHeight": 2160,
+          "format": null
+        }
+      ],
+      "failure": null,
+      "flush": "ok",
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:14:17.574787+00:00",
+      "iteration": 3
+    }
+  ],
+  "applePublicSampleRuns": [
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hvc1.2.4.L123.B0",
+        "codedWidth": 1920,
+        "codedHeight": 1080,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hvc1.2.4.L123.B0",
+          "codedHeight": 1080,
+          "codedWidth": 1920,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 824684,
+      "sourceSHA256": "6ae2a477328dd3738867e80437c1775390cf15661814ec5336447d40a8078de9",
+      "submitted": 17,
+      "outputs": 9,
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "expectedOutputs": 60,
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:17:17.654723+00:00"
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hvc1.2.4.L123.B0",
+        "codedWidth": 1920,
+        "codedHeight": 1080,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hvc1.2.4.L123.B0",
+          "codedHeight": 1080,
+          "codedWidth": 1920,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 824684,
+      "sourceSHA256": "6ae2a477328dd3738867e80437c1775390cf15661814ec5336447d40a8078de9",
+      "submitted": 60,
+      "outputs": 60,
+      "failure": null,
+      "flush": "ok",
+      "expectedOutputs": 60,
+      "browserVersion": "Chromium 153.0.8010.52 Arch Linux",
+      "browserExecutable": "/usr/bin/chromium",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:17:18.929497+00:00"
+    },
+    {
+      "outcome": "async-error",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hvc1.2.4.L123.B0",
+        "codedWidth": 1920,
+        "codedHeight": 1080,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hvc1.2.4.L123.B0",
+          "codedHeight": 1080,
+          "codedWidth": 1920,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 824684,
+      "sourceSHA256": "6ae2a477328dd3738867e80437c1775390cf15661814ec5336447d40a8078de9",
+      "submitted": 16,
+      "outputs": 9,
+      "failure": {
+        "stage": "decoder-callback",
+        "name": "EncodingError",
+        "message": "Decoding error."
+      },
+      "flush": null,
+      "expectedOutputs": 60,
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:17:19.771234+00:00"
+    },
+    {
+      "outcome": "success",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "config": {
+        "codec": "hvc1.2.4.L123.B0",
+        "codedWidth": 1920,
+        "codedHeight": 1080,
+        "hardwareAcceleration": "prefer-hardware"
+      },
+      "support": {
+        "config": {
+          "codec": "hvc1.2.4.L123.B0",
+          "codedHeight": 1080,
+          "codedWidth": 1920,
+          "flip": false,
+          "hardwareAcceleration": "prefer-hardware",
+          "rotation": 0
+        },
+        "supported": true
+      },
+      "sourceBytes": 824684,
+      "sourceSHA256": "6ae2a477328dd3738867e80437c1775390cf15661814ec5336447d40a8078de9",
+      "submitted": 60,
+      "outputs": 60,
+      "failure": null,
+      "flush": "ok",
+      "expectedOutputs": 60,
+      "browserVersion": "Google Chrome 157.0.8084.0 canary",
+      "browserExecutable": "/usr/bin/google-chrome-canary",
+      "browserArguments": [
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-default-apps",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--use-gl=angle",
+        "--use-angle=gl",
+        "--enable-clear-hevc-for-testing",
+        "--enable-logging=stderr",
+        "--vmodule=video_decoder_pipeline=3,vaapi_video_decoder=3,mailbox_video_frame_converter=3,vaapi_image_processor=3"
+      ],
+      "capturedAtUTC": "2026-10-04T17:17:20.999563+00:00"
+    }
+  ]
+}

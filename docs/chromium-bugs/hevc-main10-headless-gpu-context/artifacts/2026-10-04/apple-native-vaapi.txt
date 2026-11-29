@@ -1,0 +1,17 @@
+Command:
+ffmpeg -hide_banner -loglevel warning -nostats -progress pipe:1 -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -i /tmp/laserweb-apple-bipbop-main10-60.hevc -map 0:v:0 -f null -
+
+Exit status: 0
+Captured output:
+frame=60
+fps=0.00
+stream_0_0_q=-0.0
+bitrate=N/A
+total_size=N/A
+out_time_us=2360000
+out_time_ms=2360000
+out_time=00:00:02.360000
+dup_frames=0
+drop_frames=0
+speed=11.4x
+progress=end

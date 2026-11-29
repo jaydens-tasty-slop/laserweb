@@ -1,0 +1,43 @@
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec av1
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec vp9
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec hevc
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec h264
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec av1_nvenc
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec hevc_amf
+[RDD 406203: Main Thread]: D/FFmpegVideo FFMPEG: Using preferred hardware codec h264_amf
+[RDD 406203: Main Thread]: D/FFmpegVideo FFVPX: Using preferred hardware codec av1
+[RDD 406203: Main Thread]: D/FFmpegVideo FFVPX: Using preferred hardware codec vp9
+[RDD 406203: Main Thread]: D/FFmpegVideo FFVPX: Using preferred hardware codec av1
+[RDD 406203: Main Thread]: D/FFmpegVideo FFVPX: Using preferred hardware codec vp9
+[RDD 406203: MediaSupervisor #1]: D/FFmpegVideo FFVPX: Using preferred hardware codec av1
+[RDD 406203: MediaSupervisor #1]: D/FFmpegVideo FFVPX: Using preferred hardware codec vp9
+[RDD 406203: MediaSupervisor #1]: D/FFmpegVideo FFMPEG: Initialising VA-API FFmpeg decoder
+[RDD 406203: MediaSupervisor #1]: D/FFmpegVideo FFMPEG: Using preferred hardware codec hevc
+[RDD 406203: MediaSupervisor #1]: D/FFmpegVideo FFMPEG:   VA-API FFmpeg init successful
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: FFmpegVideoDecoder, init, IsHardwareAccelerated=true
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: Choosing FFmpeg pixel format for VA-API video decoding.
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: Requesting pixel format VAAPI_VLD
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=0 dts=83333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=41666 dts=41666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=83333 dts=250000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=125000 dts=208333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=166666 dts=166666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=208333 dts=375000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=250000 dts=333333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=291666 dts=291666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=333333 dts=500000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=375000 dts=458333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=416666 dts=416666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=458333 dts=625000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=500000 dts=583333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=541666 dts=541666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=583333 dts=750000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=625000 dts=708333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=666666 dts=666666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=708333 dts=875000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=750000 dts=833333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=791666 dts=791666 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=833333 dts=958333 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=875000 dts=1000000 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=1000000 dts=-9223372036854775808 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown
+[RDD 406203: MediaPDecoder #1]: D/FFmpegVideo FFMPEG: VA-API frame pts=958333 dts=-9223372036854775808 duration=41666 color space YUVColorSpace::BT2020/unknown transfer unknown

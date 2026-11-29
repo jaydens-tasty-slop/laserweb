@@ -1,0 +1,15 @@
+[395676:395676:1004/111250.616975:INFO:components/enterprise/browser/controller/chrome_browser_cloud_management_controller.cc:241] No machine level policy manager exists.
+[395718:395718:1004/111250.675322:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[395718:395852:1004/111250.818667:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:619] Initialize(): config: codec: hevc, profile: hevc main 10, level: not available, alpha_mode: is_opaque, coded size: [3840,2160], visible rect: [0,0,3840,2160], natural size: [3840,2160], has extra data: false, encryption scheme: Unencrypted, rotation: 0°, flipped: 0, color space: {primaries:BT709, transfer:BT709, matrix:BT709, range:LIMITED}, spatial format: [projection_type: none, stereo_mode: mono]
+[395718:395881:1004/111250.818838:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:136] VaapiVideoDecoder(): 
+[395718:395881:1004/111250.825089:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:641] ApplyResolutionChange(): 
+[395718:395881:1004/111250.825166:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:669] ApplyResolutionChangeWithScreenSizes(): 
+[395718:395881:1004/111250.825230:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1319] PickDecoderOutputFormat(): Initializing ImageProcessor; max buffers: 16
+[395718:395881:1004/111250.825287:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1372] PickDecoderOutputFormat(): Initializing auxiliary frame pool with up to 8 VideoFrames
+[395718:395881:1004/111250.825455:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1419] PickDecoderOutputFormat(): Initializing Image Processor frame pool with up to 16 VideoFrames
+[395718:395881:1004/111250.825619:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1430] PickDecoderOutputFormat(): ImageProcessor is created: VaapiImageProcessor
+[395718:395718:1004/111250.840644:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:1101] Could not find SharedImageBackingFactory with params: usage: Gles2Read|RasterRead|DisplayRead, format: BGRA_8888, share_between_threads: 0, gmb_type: platform, size: 3840x2160, debug_label: MailboxVideoFrameConverter
+[395718:395718:1004/111250.857120:ERROR:components/viz/service/gl/exit_code.cc:13] Restarting GPU process due to unrecoverable error. Context was lost.
+[395803:1:1004/111250.866040:WARNING:media/mojo/clients/mojo_video_decoder.cc:481] DecoderStatus::5
+[395676:395676:1004/111250.869072:ERROR:content/browser/gpu/gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=8704
+[395676:395676:1004/111250.869081:WARNING:content/browser/gpu/gpu_process_host.cc:1503] The GPU process has crashed 1 time(s)

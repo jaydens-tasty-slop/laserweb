@@ -1,0 +1,17 @@
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+[395276:395276:1004/111233.193947:WARNING:chrome/browser/signin/account_consistency_mode_manager.cc:74] Desktop Identity Consistency cannot be enabled as no OAuth client ID and client secret have been configured.
+[395311:395311:1004/111233.210265:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[395276:395276:1004/111233.310551:WARNING:components/dbus/xdg/portal.cc:126] Failed to register with org.freedesktop.host.portal.Registry
+[395311:395430:1004/111233.374668:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:609] Initialize(): config: codec: hevc, profile: hevc main 10, level: not available, alpha_mode: is_opaque, coded size: [3840,2160], visible rect: [0,0,3840,2160], natural size: [3840,2160], has extra data: false, encryption scheme: Unencrypted, rotation: 0°, flipped: 0, color space: {primaries:BT709, transfer:BT709, matrix:BT709, range:LIMITED}, spatial format: [projection_type: none, stereo_mode: mono]
+[395311:395450:1004/111233.374794:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:136] VaapiVideoDecoder(): 
+[395311:395450:1004/111233.380954:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:641] ApplyResolutionChange(): 
+[395311:395450:1004/111233.381084:VERBOSE2:media/gpu/vaapi/vaapi_video_decoder.cc:669] ApplyResolutionChangeWithScreenSizes(): 
+[395311:395450:1004/111233.381201:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1305] PickDecoderOutputFormat(): Initializing ImageProcessor; max buffers: 16
+[395311:395450:1004/111233.381291:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1358] PickDecoderOutputFormat(): Initializing auxiliary frame pool with up to 8 VideoFrames
+[395311:395450:1004/111233.381484:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1405] PickDecoderOutputFormat(): Initializing Image Processor frame pool with up to 16 VideoFrames
+[395311:395450:1004/111233.381725:VERBOSE2:media/gpu/chromeos/video_decoder_pipeline.cc:1416] PickDecoderOutputFormat(): ImageProcessor is created: VaapiImageProcessor
+[395311:395311:1004/111233.399638:ERROR:gpu/command_buffer/service/shared_image/shared_image_factory.cc:1019] Could not find SharedImageBackingFactory with params: usage: Gles2Read|RasterRead|DisplayRead, format: BGRA_8888, share_between_threads: 0, gmb_type: platform, size: 3840x2160, debug_label: MailboxVideoFrameConverter
+[395311:395311:1004/111233.416985:ERROR:components/viz/service/gl/exit_code.cc:13] Restarting GPU process due to unrecoverable error. Context was lost.
+[395396:1:1004/111233.425364:WARNING:media/mojo/clients/mojo_video_decoder.cc:481] DecoderStatus::5
+[395276:395276:1004/111233.430136:ERROR:content/browser/gpu/gpu_process_host.cc:1054] GPU process exited unexpectedly: exit_code=8704
+[395276:395276:1004/111233.430151:WARNING:content/browser/gpu/gpu_process_host.cc:1506] The GPU process has crashed 1 time(s)

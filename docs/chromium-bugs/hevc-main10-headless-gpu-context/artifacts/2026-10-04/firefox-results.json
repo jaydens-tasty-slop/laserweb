@@ -1,0 +1,122 @@
+[
+  {
+    "outcome": "unsupported",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+    "gpu": {
+      "renderer": "Radeon R9 200 Series, or similar",
+      "vendor": "AMD"
+    },
+    "source": "__probe_sample__.hevc",
+    "sourceBytes": 6675,
+    "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+    "sourceAccessUnits": 24,
+    "manifest": true,
+    "config": {
+      "codec": "hev1.2.4.H153.90",
+      "codedWidth": 3840,
+      "codedHeight": 2160,
+      "hardwareAcceleration": "prefer-hardware"
+    },
+    "supportConfig": {
+      "codec": "hev1.2.4.H153.90",
+      "codedHeight": 2160,
+      "codedWidth": 3840,
+      "hardwareAcceleration": "prefer-hardware"
+    },
+    "options": {
+      "hardware": "prefer-hardware",
+      "strip": "none",
+      "timestamps": "pts",
+      "pace": "burst",
+      "webgl": "on",
+      "firstChunkType": "key",
+      "count": null
+    },
+    "firstAccessUnit": {
+      "bytes": 4404,
+      "nalTypes": [
+        35,
+        32,
+        33,
+        34,
+        39,
+        20
+      ],
+      "irapTypes": [
+        20
+      ],
+      "hasAUD": true,
+      "hasVPS": true,
+      "hasSPS": true,
+      "hasPPS": true,
+      "hasPrefixSEI": true,
+      "hasSuffixSEI": false,
+      "isRandomAccess": true
+    },
+    "outputs": 0,
+    "asynchronousError": null,
+    "synchronousError": null,
+    "flush": null,
+    "prefEnabled": false
+  },
+  {
+    "outcome": "success",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+    "gpu": {
+      "renderer": "Radeon R9 200 Series, or similar",
+      "vendor": "AMD"
+    },
+    "source": "__probe_sample__.hevc",
+    "sourceBytes": 6675,
+    "sourceSHA256": "9814dd7c4739bd6f4d2fa78feed5c427572292f4abec4ca51ce8609596dcd938",
+    "sourceAccessUnits": 24,
+    "manifest": true,
+    "config": {
+      "codec": "hev1.2.4.H153.90",
+      "codedWidth": 3840,
+      "codedHeight": 2160,
+      "hardwareAcceleration": "prefer-hardware"
+    },
+    "supportConfig": {
+      "codec": "hev1.2.4.H153.90",
+      "codedHeight": 2160,
+      "codedWidth": 3840,
+      "hardwareAcceleration": "prefer-hardware"
+    },
+    "options": {
+      "hardware": "prefer-hardware",
+      "strip": "none",
+      "timestamps": "pts",
+      "pace": "burst",
+      "webgl": "on",
+      "firstChunkType": "key",
+      "count": null
+    },
+    "firstAccessUnit": {
+      "bytes": 4404,
+      "nalTypes": [
+        35,
+        32,
+        33,
+        34,
+        39,
+        20
+      ],
+      "irapTypes": [
+        20
+      ],
+      "hasAUD": true,
+      "hasVPS": true,
+      "hasSPS": true,
+      "hasPPS": true,
+      "hasPrefixSEI": true,
+      "hasSuffixSEI": false,
+      "isRandomAccess": true
+    },
+    "outputs": 24,
+    "asynchronousError": null,
+    "synchronousError": null,
+    "flush": "ok",
+    "prefEnabled": true
+  }
+]
