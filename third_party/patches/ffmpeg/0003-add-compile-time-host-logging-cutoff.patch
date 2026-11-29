@@ -1,0 +1,51 @@
+From: LASERWEB maintainers <noreply@laserweb.invalid>
+Subject: [PATCH] avutil/log: add an opt-in host-logging cutoff
+
+LASERWEB's decoder-only WebAssembly fallback has no filesystem or host-I/O
+imports.  Even with the runtime log level set to quiet, FFmpeg's default log
+callback keeps stderr formatting and write paths reachable at link time.
+Allow that one specialized target to compile the default callback as a no-op.
+Other FFmpeg targets are byte-for-byte unaffected because they do not define
+the opt-in macro.
+
+Affected invariant: the decoder-only fallback must import no filesystem,
+network, thread, or stderr capability.
+Upstream disposition: downstream build-hardening option; not submitted.
+Author: LASERWEB maintainers
+License: LGPL-2.1-or-later, matching the patched upstream source file
+Tests: zero-fuzz reconstruction; exact raw-WASM import inventory; positive and
+malformed Annex-B decoder tests; existing FFmpeg/DVD/Blu-ray build gates.
+Removal condition: remove if FFmpeg provides an equivalent compile-time
+no-host-logging mode or the decoder target no longer links libavutil logging.
+
+---
+ libavutil/log.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/libavutil/log.c b/libavutil/log.c
+index 87a6dbe..7a85361 100644
+--- a/libavutil/log.c
++++ b/libavutil/log.c
+@@ -379,6 +379,13 @@ int av_log_format_line2(void *ptr, int level, const char *fmt, va_list vl,
+ 
+ void av_log_default_callback(void* ptr, int level, const char* fmt, va_list vl)
+ {
++#ifdef LASERWEB_FFMPEG_NO_HOST_LOGGING
++    (void)ptr;
++    (void)level;
++    (void)fmt;
++    (void)vl;
++    return;
++#else
+     static int print_prefix = 1;
+     static int count;
+     static char prev[LINE_SZ];
+@@ -437,5 +444,6 @@ end:
+     av_bprint_finalize(part+3, NULL);
+     ff_mutex_unlock(&mutex);
++#endif
+ }
+ 
+ static atomic_uintptr_t av_log_callback = (uintptr_t)av_log_default_callback;
+-- 
+2.47.2

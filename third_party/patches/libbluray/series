@@ -1,0 +1,4 @@
+0001-add-clear-only-single-thread-build-mode.patch
+0002-add-sector-read-bridge.patch
+0003-clear-only-disable-stdio-logging.patch
+0004-clear-only-disable-local-properties.patch

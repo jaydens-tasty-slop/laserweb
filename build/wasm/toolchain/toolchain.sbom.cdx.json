@@ -1,0 +1,74 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:ade66c56-cec0-5097-a667-20f84306ad32",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-09-05T00:00:00Z",
+    "component": {
+      "type": "container",
+      "bom-ref": "pkg:oci/emscripten/emsdk@sha256%3A96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+      "name": "emscripten/emsdk",
+      "version": "6.0.9",
+      "purl": "pkg:oci/emscripten/emsdk@sha256%3A96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "laserweb:inventory-scope",
+          "value": "provenance-minimum; full image package scan required before release"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "pkg:github/emscripten-core/emsdk@5eb0bde7585670252e8ba05e9d361627bffd08b5",
+      "group": "emscripten-core",
+      "name": "emsdk",
+      "version": "5eb0bde7585670252e8ba05e9d361627bffd08b5",
+      "purl": "pkg:github/emscripten-core/emsdk@5eb0bde7585670252e8ba05e9d361627bffd08b5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/emscripten-core/emsdk/tree/5eb0bde7585670252e8ba05e9d361627bffd08b5"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:github/emscripten-core/emscripten@f04ea239d533260dd1db760dd2d668d5f9a88d6b",
+      "group": "emscripten-core",
+      "name": "emscripten",
+      "version": "6.0.9",
+      "purl": "pkg:github/emscripten-core/emscripten@f04ea239d533260dd1db760dd2d668d5f9a88d6b",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://chromium.googlesource.com/emscripten-releases/+/f04ea239d533260dd1db760dd2d668d5f9a88d6b"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:oci/emscripten/emsdk@sha256%3A96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+      "dependsOn": [
+        "pkg:github/emscripten-core/emsdk@5eb0bde7585670252e8ba05e9d361627bffd08b5",
+        "pkg:github/emscripten-core/emscripten@f04ea239d533260dd1db760dd2d668d5f9a88d6b"
+      ]
+    }
+  ]
+}

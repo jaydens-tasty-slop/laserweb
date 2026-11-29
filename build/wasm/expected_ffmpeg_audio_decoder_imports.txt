@@ -1,0 +1,2 @@
+(import "env" "_abort_js" (func))
+(import "env" "emscripten_resize_heap" (func (param i32) (result i32)))

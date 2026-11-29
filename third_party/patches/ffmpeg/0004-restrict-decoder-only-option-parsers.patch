@@ -1,0 +1,86 @@
+From: LASERWEB maintainers <noreply@laserweb.invalid>
+Subject: [PATCH] avutil/opt: add an opt-in decoder-only parser cutoff
+
+LASERWEB's H.264 WebAssembly fallback passes no option dictionary and enables
+only the software H.264 decoder. Generic AVOption string handling otherwise
+keeps expression, date, color, and video-format parsers reachable; those
+parsers in turn retain clocks, timezone handling, and operating-system
+random/file access.
+
+Allow that one narrowly configured target to reject all runtime AVOption
+string updates and initialize the otherwise parser-backed structured defaults
+without the generic parsers. Numeric H.264 private defaults still use the
+normal AVOption default initializer. Other FFmpeg targets are byte-for-byte
+unaffected because they do not define the opt-in macro.
+
+Affected invariant: the decoder-only fallback must import no filesystem,
+network, thread, clock, timezone, or random-host capability.
+Upstream disposition: downstream build-hardening option; not submitted.
+Author: LASERWEB maintainers
+License: LGPL-2.1-or-later, matching the patched upstream source file
+Tests: zero-fuzz reconstruction; exact raw-WASM import inventory; positive and
+malformed Annex-B decoder tests; existing FFmpeg/DVD/Blu-ray build gates.
+Removal condition: remove if FFmpeg exposes a decoder-context initializer that
+does not retain generic AVOption string parsers.
+
+---
+ libavutil/opt.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/libavutil/opt.c b/libavutil/opt.c
+--- a/libavutil/opt.c
++++ b/libavutil/opt.c
+@@ -669,6 +669,14 @@ static int opt_set_elem(void *obj, void *target_obj, const AVOption *o,
+ static int opt_set_elem(void *obj, void *target_obj, const AVOption *o,
+                         const char *val, void *dst)
+ {
++#ifdef LASERWEB_FFMPEG_RESTRICTED_H264_DECODER
++    (void)obj;
++    (void)target_obj;
++    (void)o;
++    (void)val;
++    (void)dst;
++    return AVERROR(ENOSYS);
++#else
+     const enum AVOptionType type = TYPE_BASE(o->type);
+     int ret;
+ 
+@@ -740,6 +748,7 @@ static int opt_set_elem(void *obj, void *target_obj, const AVOption *o,
+ 
+     av_log(obj, AV_LOG_ERROR, "Invalid option type.\n");
+     return AVERROR(EINVAL);
++#endif
+ }
+ 
+ static int opt_set_array(void *obj, void *target_obj, const AVOption *o,
+@@ -1729,16 +1738,28 @@ void av_opt_set_defaults2(void *s, int mask, int flags)
+             }
+             break;
+             case AV_OPT_TYPE_COLOR:
++#ifdef LASERWEB_FFMPEG_RESTRICTED_H264_DECODER
++                memset(dst, 0, sizeof(uint8_t[4]));
++#else
+                 set_string_color(s, opt, opt->default_val.str, dst);
++#endif
+                 break;
+             case AV_OPT_TYPE_STRING:
+                 set_string(s, opt, opt->default_val.str, dst);
+                 break;
+             case AV_OPT_TYPE_IMAGE_SIZE:
++#ifdef LASERWEB_FFMPEG_RESTRICTED_H264_DECODER
++                memset(dst, 0, sizeof(int[2]));
++#else
+                 set_string_image_size(s, opt, opt->default_val.str, dst);
++#endif
+                 break;
+             case AV_OPT_TYPE_VIDEO_RATE:
++#ifdef LASERWEB_FFMPEG_RESTRICTED_H264_DECODER
++                *(AVRational *)dst = (AVRational){ 0, 0 };
++#else
+                 set_string_video_rate(s, opt, opt->default_val.str, dst);
++#endif
+                 break;
+             case AV_OPT_TYPE_BINARY:
+                 set_string_binary(s, opt, opt->default_val.str, dst);
+-- 
+2.47.2

@@ -1,0 +1,5 @@
+go test fuzz v1
+byte('X')
+byte('ÿ')
+uint64(27)
+bool(true)

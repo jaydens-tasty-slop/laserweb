@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <title>LASERWEB optical drive</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- app.js toggles this sentinel after pairing; the player stays mounted. -->
+    <div id="drive" hidden></div>
+
+    <section id="player" class="player-shell" data-media-state="empty" data-disc-kind="unknown" data-bluray-state="inactive" data-controls-hidden="false" data-drive-busy-state="inactive" data-protection-state="inactive" data-input-modality="pointer" data-auto-hide-ms="3000" aria-labelledby="player-heading" inert>
+      <h1 id="player-heading" class="visually-hidden">LASERWEB optical disc player</h1>
+
+      <div class="video-stage">
+        <canvas id="video" width="720" height="480" aria-label="DVD video output"></canvas>
+        <video id="native-video" playsinline muted aria-label="Video output" hidden></video>
+        <video id="ios-video" playsinline muted aria-label="DVD video output for iOS fullscreen" hidden></video>
+        <div class="empty-state" data-player-empty-state role="status">
+          <img class="empty-state-logo" src="/laserweb.png" alt="LASERWEB" width="1487" height="413">
+          <p>Insert Disk</p>
+        </div>
+        <div id="idle-screensaver" data-screensaver-state="inactive" hidden aria-hidden="true">
+          <span id="idle-screensaver-logo" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <section id="drive-busy" class="drive-busy" data-drive-busy role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drive-busy-title" aria-describedby="drive-busy-copy" tabindex="-1" inert>
+        <div class="drive-busy-card">
+          <span class="drive-busy-indicator" aria-hidden="true"></span>
+          <p class="drive-busy-eyebrow">Drive in use</p>
+          <h2 id="drive-busy-title">Another browser has control</h2>
+          <p id="drive-busy-copy">Another LASERWEB browser is using this drive. Take control to end its session and use the drive here.</p>
+          <button id="take-control" type="button" data-player-action="take-control" disabled>Take control</button>
+        </div>
+      </section>
+
+      <section id="protected-disc-warning" class="protected-disc-warning" data-protected-disc-warning role="alertdialog" aria-modal="true" aria-hidden="true" aria-labelledby="protected-disc-title" aria-describedby="protected-disc-technical protected-disc-copy" tabindex="-1" inert>
+        <div class="protected-disc-card">
+          <div class="protected-disc-visual" aria-hidden="true">
+            <span class="warning-beacon">!</span>
+            <span class="verification-can">
+              <span>Copy</span>
+              <strong>Protected</strong>
+              <span>Disc</span>
+            </span>
+          </div>
+          <div class="protected-disc-content">
+            <p class="protected-disc-eyebrow">Copy-protected disc</p>
+            <h2 id="protected-disc-title">Protected or unknown</h2>
+            <p id="protected-disc-technical" class="protected-disc-technical">The drive probe reported <strong>protected or unknown</strong>. Playback has not started.</p>
+            <p id="protected-disc-copy" class="protected-disc-copy">This disc uses copy protection (CSS or AACS), or its protection status could not be confirmed. LASERWEB does not decrypt or bypass copy protection, so it will not play this disc.</p>
+            <button id="protected-disc-dismiss" type="button" data-player-action="dismiss-protected-disc">OK</button>
+          </div>
+        </div>
+      </section>
+
+      <header class="player-topbar player-chrome">
+        <a class="brand" href="/" aria-label="LASERWEB home">
+          <img src="/laserweb.png" alt="LASERWEB" width="1487" height="413" draggable="false">
+        </a>
+
+        <div class="playback-warnings">
+          <span id="software-decoder-warning" class="software-decoder-warning" tabindex="0" aria-hidden="true" aria-describedby="software-decoder-explanation" hidden>
+            [Warning: Using Software Decoder]
+            <span id="software-decoder-explanation" class="software-decoder-popover" role="tooltip">This device or browser is using the software video decoder for this Blu-ray stream. Software decoding may increase battery use and device temperature, and may cause dropped frames.</span>
+          </span>
+          <span id="playback-warning" class="software-decoder-warning" tabindex="0" aria-hidden="true" aria-describedby="playback-warning-explanation" hidden>
+            <span id="playback-warning-label" role="status" aria-live="polite"></span>
+            <span id="playback-warning-explanation" class="software-decoder-popover" role="tooltip"></span>
+          </span>
+        </div>
+
+        <div class="disc-summary">
+          <label class="title-picker" for="title-select">
+            <span class="visually-hidden">Title</span>
+            <select id="title-select" data-player-control="title-select" disabled>
+              <option value="1">Title 1</option>
+            </select>
+          </label>
+          <span id="drive-state" class="visually-hidden" aria-live="polite">Not connected</span>
+        </div>
+      </header>
+
+      <div class="player-controls player-chrome" data-player-controls aria-label="Playback controls">
+        <div class="timeline">
+          <time id="playback-time-current" datetime="PT0S">0:00</time>
+          <label class="visually-hidden" for="playback-scrubber">Playback position</label>
+          <div class="timeline-scrubber">
+            <input id="playback-scrubber" data-player-control="seek" type="range" min="0" max="1000" value="0" step="1" disabled>
+            <output id="playback-hover-time" class="timeline-flyover" for="playback-scrubber" aria-hidden="true" hidden>0:00</output>
+          </div>
+          <time id="playback-time-duration">—:——</time>
+        </div>
+
+        <div class="transport-controls">
+          <button id="previous-title" class="icon-button" type="button" data-player-action="previous-title" aria-label="Previous title" title="Previous title" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3 7 9-7v14z"/></svg>
+          </button>
+          <button id="rewind" class="icon-button" type="button" data-player-action="rewind" aria-label="Reverse playback is not available" title="Reverse playback is not available in this proof of concept" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zm9 0v12l-8-6z"/></svg>
+          </button>
+          <button id="play-dvd" class="icon-button primary-control" type="button" data-harness="clear-dvd-playback" data-player-action="play-pause" data-state="idle" aria-label="Play or pause" title="Play or pause">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+          </button>
+          <button id="stop-playback" class="icon-button" type="button" data-player-action="stop" aria-label="Stop" title="Stop" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+          </button>
+          <button id="fast-forward" class="icon-button" type="button" data-player-action="fast-forward" aria-label="Fast forward" title="Fast forward" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 6 8 6-8 6zm-9 0 8 6-8 6z"/></svg>
+          </button>
+          <button id="next-title" class="icon-button" type="button" data-player-action="next-title" aria-label="Next title" title="Next title" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 9 7-9 7zm10 0h2v14h-2z"/></svg>
+          </button>
+          <button id="filter-controls" class="icon-button" type="button" data-filter-active="false" aria-pressed="false" aria-haspopup="dialog" aria-label="Playback filter" title="Playback filter: mute or skip parts of this title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+          </button>
+          <button id="fullscreen" class="icon-button fullscreen-control" type="button" data-player-action="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9H3V3h6v2H5zm16 0h-2V5h-4V3h6zM9 21H3v-6h2v4h4zm12 0h-6v-2h4v-4h2z"/></svg>
+          </button>
+        </div>
+
+        <span id="playback-state" class="playback-state" role="status" aria-live="polite">Playback stopped</span>
+      </div>
+
+      <a class="license-link player-chrome" href="/licenses.html">Licenses</a>
+
+      <!-- F3 toggles this read-only aggregate view; it is independent of player chrome. -->
+      <pre id="debug-overlay" class="debug-overlay" aria-label="Playback debug statistics" aria-hidden="true" hidden></pre>
+    </section>
+
+    <dialog id="filter-dialog" class="filter-dialog" aria-labelledby="filter-title">
+      <form method="dialog" class="filter-card">
+        <span class="eyebrow">Household filter</span>
+        <h2 id="filter-title">Mute or skip parts of this title</h2>
+        <p class="filter-copy">Instructions apply only while this disc plays. They silence or skip ranges during playback and never save an edited copy.</p>
+        <p class="filter-status" data-filter-status role="status" aria-live="polite">No filter loaded.</p>
+        <p class="filter-warning" data-filter-warning role="alert" hidden></p>
+        <label class="filter-file">Load instructions (EDL or JSON)
+          <input type="file" data-filter-file accept=".edl,.json,.txt,application/json,text/plain">
+        </label>
+        <label class="filter-toggle"><input type="checkbox" data-filter-enabled checked> Filtering on</label>
+        <div class="filter-actions" role="group" aria-label="Mark a range at the current position">
+          <button type="button" data-filter-mark="mute">Mark mute</button>
+          <button type="button" data-filter-mark="skip">Mark skip</button>
+        </div>
+        <div class="filter-actions" role="group" aria-label="Filter file">
+          <button type="button" data-filter-export="edl">Export EDL</button>
+          <button type="button" data-filter-export="json">Export JSON</button>
+          <button type="button" data-filter-clear>Clear</button>
+          <button type="submit" data-filter-close>Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section id="pairing" class="pairing-layer" role="dialog" aria-modal="true" aria-hidden="false" aria-labelledby="pairing-title" aria-describedby="pairing-copy">
+      <div class="pairing-card">
+        <span class="eyebrow">Private optical drive</span>
+        <h2 id="pairing-title">Pair this browser</h2>
+        <p id="pairing-copy">Enter the one-use code shown by LASERWEB.</p>
+        <form id="pair-form">
+          <label for="pair-code">Pairing code</label>
+          <div class="pairing-entry">
+            <input id="pair-code" required autocomplete="one-time-code" autocapitalize="characters" spellcheck="false">
+            <button id="pair-submit" type="submit">Pair</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- The Konami key sequence removes `hidden`; never shown by default. -->
+    <aside id="diagnostics" class="diagnostics-panel" data-diagnostics-panel data-reveal-hook="secret-sequence" hidden>
+      <header>
+        <p class="eyebrow">Local test surface</p>
+        <h2>Diagnostics</h2>
+      </header>
+      <p id="browser-capabilities">Checking browser isolation…</p>
+      <div class="diagnostic-actions">
+        <button id="connect" type="button">Connect manual probe console</button>
+        <button id="sector-smoke" type="button" data-harness="sector-bridge-smoke">Run two-Worker sector proof</button>
+        <button id="cancel" type="button" disabled>Cancel active session</button>
+      </div>
+      <fieldset id="commands" disabled>
+        <legend>Browser-authored CDBs</legend>
+        <button type="button" data-command="tur">TEST UNIT READY</button>
+        <button type="button" data-command="inquiry">INQUIRY</button>
+        <button type="button" data-command="configuration">GET CONFIGURATION</button>
+        <button type="button" data-command="event">GET EVENT STATUS</button>
+        <button type="button" data-command="capacity">READ CAPACITY(10)</button>
+        <label>LBA <input id="lba" type="number" min="0" value="0"></label>
+        <label>Blocks <input id="blocks" type="number" min="1" max="64" value="1"></label>
+        <button type="button" data-command="read">READ(10)</button>
+      </fieldset>
+      <section class="protocol-log" aria-labelledby="protocol-log-title">
+        <h3 id="protocol-log-title">Protocol log</h3>
+        <pre id="log" aria-live="polite"></pre>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

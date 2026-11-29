@@ -1,0 +1,47 @@
+From: LASERWEB maintainers
+Subject: [PATCH] Skip the empty type probe in DVDOpenStream2
+
+DVDOpenStream2 currently asks DVDProbeType to probe with both path and stream
+set to NULL.  That helper cannot inspect any disc in this form and therefore
+always returns its DVD-Video fallback, but it still initializes the input
+backend.  When the caller supplied a logger, the redundant probe cannot use it
+and opens /dev/tty for its informational message before the real stream open.
+
+Use the same DVD-Video fallback directly.  This changes only DVDOpenStream2;
+ordinary path opens, the legacy DVDOpenStream probe, explicit DVD-Audio/VR
+stream opens, and the actual stream callback open are unchanged.
+
+Affected invariant: when DVDOpenStream2 is given a logger, it must not discard
+that logger and perform filesystem I/O before its stream callbacks are entered;
+a callback failure must return without opening a diagnostic TTY.
+Upstream disposition: not yet submitted; issue tracker:
+https://code.videolan.org/videolan/libdvdread/-/issues
+Author: LASERWEB maintainers
+License: GPL-2.0-or-later, matching the patched upstream file
+Tests: zero-fuzz reconstruction; native callback failure probe; generated-glue
+and raw-WASM probes that reject host FD calls; ordinary path source retained;
+two-build equality.
+Removal condition: remove when upstream skips the empty DVDOpenStream2 probe or
+passes enough stream/logger state for it to perform a real callback-only probe.
+---
+ src/dvd_reader.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/dvd_reader.c b/src/dvd_reader.c
+--- a/src/dvd_reader.c
++++ b/src/dvd_reader.c
+@@ -827,9 +827,9 @@ dvd_reader_t *DVDOpen2( void *priv, const dvd_logger_cb *logcb,
+ dvd_reader_t *DVDOpenStream2( void *priv, const dvd_logger_cb *logcb,
+                               dvd_reader_stream_cb *stream_cb )
+ {
+-  /* Fix: Pass NULL for stream, do NOT pass priv as stream */
+-  dvd_type_t type_flag = DVDProbeType( NULL, NULL, stream_cb );
+-  return DVDOpenCommon( priv, logcb, NULL, stream_cb, type_flag, NULL );
++  /* With neither a path nor a stream, DVDProbeType cannot inspect a disc and
++   * always returns this fallback.  Avoid its redundant backend setup. */
++  return DVDOpenCommon( priv, logcb, NULL, stream_cb, DVD_V, NULL );
+ }
+ 
+ dvd_reader_t *DVDOpenAudio( void *priv, const dvd_logger_cb *logcb,
+-- 
+2.51.0

@@ -1,0 +1,18 @@
+#browser-debug-status {
+  position: fixed;
+  z-index: 10000;
+  right: 0.5rem;
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding: 0.4rem 0.7rem;
+  min-height: 44px;
+  border: 1px solid #94a3b8;
+  border-radius: 0.4rem;
+  background: #172033;
+  color: #f8fafc;
+  font: 12px system-ui, sans-serif;
+  cursor: pointer;
+}
+#browser-debug-status[data-state="armed"] {
+  background: #92400e;
+  border-color: #fbbf24;
+}

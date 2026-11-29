@@ -1,0 +1,140 @@
+From: LASERWEB maintainers
+Subject: [PATCH] make clear-only logging independent of host stdio
+
+Rationale:
+The browser WebAssembly build is linked with FILESYSTEM=0. libbluray's default
+logger and bundled libudfread diagnostics write to stderr, which can make musl
+inspect or otherwise operate on a host stream. Emscripten intentionally aborts
+those operations when filesystem support is absent. The clear-only classifier
+must be able to reject malformed or protected media without touching host
+stdio, so make all three logging families compile-time no-ops in that product
+mode. Normal upstream builds are unchanged.
+
+Invariant:
+LASERWEB_LIBBLURAY_CLEAR_ONLY never writes diagnostics through stdio or opens a
+debug log file. The public libbluray debug-control API remains present but is
+inert and reports a zero mask in this mode.
+
+Upstream issue / merge request:
+None. This is an intentionally narrow product build mode, not an upstream
+behavior change.
+
+Author and license:
+LASERWEB maintainers; same LGPL-2.1-or-later terms as the modified files.
+
+Tests:
+build/wasm/native_bluray_compile_check.sh
+build/wasm/container_build.sh bluray-repro
+
+Removal condition:
+Remove when the browser build can provide a non-filesystem diagnostic callback
+without linking or invoking stdio stream operations.
+---
+ contrib/libudfread/src/ecma167.c |  4 ++++
+ contrib/libudfread/src/udfread.c |  8 ++++++++
+ src/util/logging.c               | 31 +++++++++++++++++++++++++++++++
+ 3 files changed, 43 insertions(+)
+
+diff --git a/contrib/libudfread/src/ecma167.c b/contrib/libudfread/src/ecma167.c
+index c32b324..bb874d1 100644
+--- a/contrib/libudfread/src/ecma167.c
++++ b/contrib/libudfread/src/ecma167.c
+@@ -29,8 +29,12 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++#define ecma_error(...)   do { } while (0)
++#else
+ #include <stdio.h>
+ #define ecma_error(...)   fprintf(stderr, "ecma: " __VA_ARGS__)
++#endif
+ 
+ /*
+  * Part 1: General
+diff --git a/contrib/libudfread/src/udfread.c b/contrib/libudfread/src/udfread.c
+index 5bfbc1c..4fe6ecd 100644
+--- a/contrib/libudfread/src/udfread.c
++++ b/contrib/libudfread/src/udfread.c
+@@ -46,6 +46,11 @@
+  * Logging
+  */
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++#define udf_error(...)   do { } while (0)
++#define udf_log(...)     do { } while (0)
++#define udf_trace(...)   do { } while (0)
++#else
+ #include <stdio.h>
+ 
+ static int enable_log   = 0;
+@@ -54,6 +59,7 @@ static int enable_trace = 0;
+ #define udf_error(...)   do {                   fprintf(stderr, "udfread ERROR: " __VA_ARGS__); } while (0)
+ #define udf_log(...)     do { if (enable_log)   fprintf(stderr, "udfread LOG  : " __VA_ARGS__); } while (0)
+ #define udf_trace(...)   do { if (enable_trace) fprintf(stderr, "udfread TRACE: " __VA_ARGS__); } while (0)
++#endif
+ 
+ 
+ /*
+@@ -732,6 +738,7 @@ struct udfread {
+ 
+ udfread *udfread_init(void)
+ {
++#if !defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
+     /* set up logging */
+     if (getenv("UDFREAD_LOG")) {
+         enable_log = 1;
+@@ -740,6 +747,7 @@ udfread *udfread_init(void)
+         enable_trace = 1;
+         enable_log = 1;
+     }
++#endif
+ 
+ #ifdef HAVE_UDFREAD_VERSION_H
+     udf_log("libudfread " UDFREAD_VERSION_STRING "\n");
+diff --git a/src/util/logging.c b/src/util/logging.c
+index 4a98ee4..8c46cbb 100644
+--- a/src/util/logging.c
++++ b/src/util/logging.c
+@@ -24,6 +24,35 @@
+ 
+ #include "logging.h"
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++
++uint32_t debug_mask = 0;
++
++void bd_set_debug_handler(BD_LOG_FUNC f)
++{
++    (void)f;
++}
++
++void bd_set_debug_mask(uint32_t mask)
++{
++    (void)mask;
++}
++
++uint32_t bd_get_debug_mask(void)
++{
++    return 0;
++}
++
++void bdpriv_debug(const char *file, int line, uint32_t mask, const char *format, ...)
++{
++    (void)file;
++    (void)line;
++    (void)mask;
++    (void)format;
++}
++
++#else
++
+ #include "file/file.h"
+ 
+ #include <stdlib.h>
+@@ -115,3 +144,5 @@ void bdpriv_debug(const char *file, int line, uint32_t mask, const char *format,
+         }
+     }
+ }
++
++#endif /* LASERWEB_LIBBLURAY_CLEAR_ONLY */

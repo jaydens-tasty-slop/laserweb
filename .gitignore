@@ -1,0 +1,25 @@
+# Build/test output
+/bin/
+/dist/
+/coverage/
+/laserwebd
+*.test
+*.out
+__pycache__/
+*.pyc
+
+# Local appliance state and credentials
+/.laserweb/
+*.pem
+*.key
+
+# Editor/OS noise
+.DS_Store
+*.swp
+
+# Local Pi SSH credentials and hardware evidence
+/ssh/
+/artifacts/
+
+# Upstream native sources fetched by build/wasm/fetch_sources.py
+/third_party/src/

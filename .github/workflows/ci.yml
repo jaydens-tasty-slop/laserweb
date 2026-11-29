@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Run make test
+        run: make test
+
+  build:
+    name: Build artifacts
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Build laserwebd (linux-amd64, linux-armv6)
+        run: make dist
+      - name: Package the web client
+        run: make web
+      - name: Build the Chrome extension
+        run: make extension
+      - name: Package the third-party sources and patches
+        run: make source-tarball
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laserwebd
+          path: |
+            dist/laserwebd-linux-amd64
+            dist/laserwebd-linux-armv6
+            dist/SHA256SUMS.laserwebd
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laserweb-web
+          path: dist/laserweb-web.tar.gz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laserweb-folder-player-extension
+          path: dist/laserweb-folder-player.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laserweb-third-party-sources
+          path: dist/laserweb-third-party-sources.tar.xz
+          if-no-files-found: error

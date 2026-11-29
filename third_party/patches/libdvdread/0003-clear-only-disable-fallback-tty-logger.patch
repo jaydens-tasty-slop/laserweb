@@ -1,0 +1,67 @@
+From: LASERWEB maintainers
+Subject: [PATCH] Disable the fallback TTY logger in clear-only builds
+
+DVDReadLog opens /dev/tty whenever no callback was supplied, before it selects
+stderr or falls back from a missing terminal.  NAV validation intentionally
+calls DVDReadLog with a null callback for some authored values, so a valid
+stream callback path can unexpectedly perform host filesystem I/O.
+
+Make only the LASERWEB_DVDREAD_CLEAR_ONLY missing-callback branch a no-op.
+Supplied logger callbacks and every build without the product-specific macro
+retain upstream behavior.
+
+Affected invariant: the clear-only stream path must never open a diagnostic
+terminal, including content-dependent NAV validation warnings with no context.
+Upstream disposition: not submitted because this is a LASERWEB-specific build
+policy; upstream issue tracker:
+https://code.videolan.org/videolan/libdvdread/-/issues
+Author: LASERWEB maintainers
+License: GPL-2.0-or-later, matching the combined libdvdread work
+Tests: crafted navRead_DSI missing-callback probe with zero post-constructor
+host imports; /dev/tty archive and WASM string rejection; positive DVD title
+navigation/decode; two-build equality.
+Removal condition: remove when the browser stream adapter can guarantee that
+every libdvdread diagnostic, including nav_read CHECK_VALUE, carries a caller
+logger without adding ambient host I/O.
+---
+ src/logger.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/logger.c b/src/logger.c
+--- a/src/logger.c
++++ b/src/logger.c
+@@ -23,11 +23,13 @@
+ #include "dvdread/dvd_reader.h"
+ #include "logger.h"
+ 
++#ifndef LASERWEB_DVDREAD_CLEAR_ONLY
+ #ifdef _WIN32
+     #define TTY_DEVICE "CON"
+ #else
+     #define TTY_DEVICE "/dev/tty"
+ #endif
++#endif
+ 
+ void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+                  dvd_logger_level_t level, const char *fmt, ... )
+@@ -38,6 +40,10 @@ void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+         logcb->pf_log(priv, level, fmt, list);
+     else
+     {
++#ifdef LASERWEB_DVDREAD_CLEAR_ONLY
++        va_end(list);
++        return;
++#else
+         static FILE *tty_stream = NULL;
+         if (!tty_stream)
+             tty_stream = fopen(TTY_DEVICE, "w");
+@@ -51,6 +57,7 @@ void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+         fprintf(stream, "libdvdread: ");
+         vfprintf(stream, fmt, list);
+         fprintf(stream, "\n");
++#endif
+     }
+     va_end(list);
+ }
+-- 
+2.51.0

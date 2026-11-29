@@ -1,0 +1,1261 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-08",
+  "canonical_tree_hash": "SHA-256 over sorted compact-JSON file/symlink records as documented in third_party/README.md",
+  "toolchain": {
+    "name": "Emscripten SDK",
+    "version": "6.0.9",
+    "image": "docker.io/emscripten/emsdk",
+    "image_digest": "sha256:96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+    "recipe": "build/wasm/toolchain.lock"
+  },
+  "build_recipe_files": [
+    {
+      "path": "build/wasm/verify_vendor.py",
+      "sha256": "ce244c2ac4217ef9ff632e4ff5a5f1c105b7e42aafa5d7a2044cb8eefa0d1bb0"
+    },
+    {
+      "path": "build/wasm/prepare_sources.sh",
+      "sha256": "7a29a1754ae56e42edcc1c01c317bc84a7532e25c1dca041489a1ad5f6b802eb"
+    },
+    {
+      "path": "build/wasm/native_compile_check.sh",
+      "sha256": "ce2d87e105286de989c71aabaf0b1f8926fea77d7b39bb09dbd6a0b444212b85"
+    },
+    {
+      "path": "build/wasm/native_bluray_compile_check.sh",
+      "sha256": "69ba8f78496d773592934d2d19986bded3c6fe74c0b4510b6459274d99852343"
+    },
+    {
+      "path": "build/wasm/dvd_smoke.c",
+      "sha256": "847ac1ddcff2c33cbdb913b3710d9bd1d229c6b9f4544efc2da5277f24ebb6a4"
+    },
+    {
+      "path": "build/wasm/dvd_smoke_test.mjs",
+      "sha256": "877f776e00f7e3694f3773f944a74f3a462a8993a6294ab520caa723550c6aa2"
+    },
+    {
+      "path": "build/wasm/bluray_smoke.c",
+      "sha256": "3cb11bb93c76dadfd50279d8a6ded27d209b58719496d0b7120d464d3542e9c9"
+    },
+    {
+      "path": "build/wasm/bluray_smoke_test.mjs",
+      "sha256": "fbdd719c63fbb1143b6bf2d5dda017ebc8049ccb054efb00e58364decb5dfe3a"
+    },
+    {
+      "path": "build/wasm/bluray_sector_bridge.js",
+      "sha256": "0434bc881b939d420caa50bb108efbfefda56052378d2e2afbbd8a874b39d71f"
+    },
+    {
+      "path": "build/wasm/bluray_sector_device_worker.mjs",
+      "sha256": "95611cc8e0b18302ebb584f6c6fef24a7f86ba54de4f0819d32a03a8acce3555"
+    },
+    {
+      "path": "build/wasm/bluray_sector_device_test.mjs",
+      "sha256": "e913a4327f10c8ed7ee182393fdb9cf6a4725fa0f8a8c0db2498e3895a6572a8"
+    },
+    {
+      "path": "build/wasm/generate_bluray_fixture.py",
+      "sha256": "302b68cb18708d9ad1a46376c178bdafc62fc36c07e97d01ad5fecf20e6fbdf4"
+    },
+    {
+      "path": "build/wasm/fixtures/bluray-minimal.iso",
+      "sha256": "3eed8248302f69ae156e844c4256f8def39c18fb3ab62e56190d112730a1a2bc"
+    },
+    {
+      "path": "internal/server/web/scsi-protocol.js",
+      "sha256": "951a165bddaf864e6d8c306adb6a53f51f85f8a27d737bdab35abddb7dd71c5b"
+    },
+    {
+      "path": "internal/server/web/scsi-mailbox.js",
+      "sha256": "8f95c27735dabcf233bd0eaa27aead0fa1a42469b20ddd4417909ffc6444b68f"
+    },
+    {
+      "path": "internal/server/web/sector-device.js",
+      "sha256": "fe7c2b7c24dd5b2805a4070dd4d85fe7284e37c5d3bd33671ffc59808f7892f8"
+    },
+    {
+      "path": "internal/server/web/wasm-sector-bridge.js",
+      "sha256": "40e58c3dce25da92d879be6342e3b937e6f526f6916f80c8f0904e89cbbe284a"
+    },
+    {
+      "path": "internal/server/web/bluray-probe.js",
+      "sha256": "5495f3e100ac6b246bea1affa0df50f6b8d74c5ea4658992d8e4fbf4802b79b8"
+    },
+    {
+      "path": "internal/server/webtest/bluray_probe_test.mjs",
+      "sha256": "5901cbbc60fe805c7ba7bce6412bad0623e95204fe5df0abd623a4e41906c683"
+    },
+    {
+      "path": "internal/server/web/bluray-smoke.mjs",
+      "sha256": "2a0fdc991a50d4b7b937dbbdab420c5cf048efb66e36c93d3da886af9e0fd5ce"
+    },
+    {
+      "path": "internal/server/web/bluray-smoke.wasm",
+      "sha256": "f5dbe04fcc4863be4c57fff23a2e6cd913e52a129a58a3250607e0ed05a18c12"
+    },
+    {
+      "path": "build/wasm/ffmpeg_smoke.c",
+      "sha256": "6c9e474aeafcec21162db12f427dc4521aa9c140e69481623840b61fb7a38a95"
+    },
+    {
+      "path": "build/wasm/ffmpeg_smoke_test.mjs",
+      "sha256": "ea2ac6e8971ce279f944d87296bfc70dc0eddb44f7acd09ce8a3993bdb191845"
+    },
+    {
+      "path": "build/wasm/generate_ffmpeg_fixture.py",
+      "sha256": "cb328b003f1149bf2eff107a4cc016c3ec912466b7143b2f2cc1da1c2e43218e"
+    },
+    {
+      "path": "build/wasm/embed_ffmpeg_fixture.py",
+      "sha256": "d804839c815bf7dffaaa27865bcf692e500876e7f6b43e4be9163f6fab4e65ee"
+    },
+    {
+      "path": "build/wasm/fixtures/ffmpeg-positive.mpg",
+      "sha256": "d6d352168c3018a42e84735a11a6fc32b18030aabff8fa715f109519963cbb1f"
+    },
+    {
+      "path": "build/wasm/generate_dvd_fixture.py",
+      "sha256": "f6ff620e1ee6838b50f0f99c2f36da632ff1a551fe828a9dde941f214a2d878d"
+    },
+    {
+      "path": "build/wasm/fixtures/dvd-video-minimal.iso",
+      "sha256": "313d702c7ffd3055c8013e09e24890b975c4b5c20dc5e8c55d4ada52af054c3f"
+    },
+    {
+      "path": "build/wasm/expected_dvd_fixture_sha256.txt",
+      "sha256": "acb125be03b654ff55efd20e206bf9d55c13850b8cfdb34a5a791993c09c9cbf"
+    },
+    {
+      "path": "build/wasm/dvd_player_bridge.js",
+      "sha256": "921bc97ed27d26806fe4a0eaa4106b85d47481e3800696e588c5ebf967939674"
+    },
+    {
+      "path": "build/wasm/dvd_player.c",
+      "sha256": "25dde5de2d4dd4a369899eff4aa6b46e6dbfa1a267599f519ae5e3969efc4f6b"
+    },
+    {
+      "path": "build/wasm/dvd_player_sector_device_worker.mjs",
+      "sha256": "4dc0073054279790cfce0a3b788545892a0356cc6e6b57f933d052c78aeb9d0b"
+    },
+    {
+      "path": "build/wasm/dvd_player_sector_device_test.mjs",
+      "sha256": "5511edd9db8b89e5ca1f9004c904df39dadfd5398417a340640b38281f7a52cf"
+    },
+    {
+      "path": "build/wasm/pkg_config_dvd_shim.py",
+      "sha256": "dc5a5b24c7a8041f3bb237209b6ea16f89eb19dadf9c2f3619e36479718ae9ea"
+    },
+    {
+      "path": "build/wasm/expected_dvd_player_components.txt",
+      "sha256": "dadeda0e9958fa3295e9ef1561d5ccff5ad423a3199d42a12c8844f2ecb8f333"
+    },
+    {
+      "path": "build/wasm/expected_dvd_player_imports.txt",
+      "sha256": "b55352481de100ad5b44f922c8e867d1e86af829bceca3b23ff8006156219cd6"
+    },
+    {
+      "path": "build/wasm/build_dvd_player.sh",
+      "sha256": "3384fb4bf65330d4baa5b1542172aa7ba3e8e8d744755c25e104edb097650e3f"
+    },
+    {
+      "path": "build/wasm/repro_dvd_player.sh",
+      "sha256": "29d4582e0d71e8676897661058924b963ff0cf6abba5e749e8627d545cca4a03"
+    },
+    {
+      "path": "internal/server/web/dvd-player.js",
+      "sha256": "d6d70c79dc4a3c56c34c4605fb5e9ab57d79f8a21065017859fa700bc2325d0e"
+    },
+    {
+      "path": "internal/server/web/dvd-player.mjs",
+      "sha256": "73d6be0bdc496e91537e0aa642966023f39e2ea8680dbb7f684466df645524b8"
+    },
+    {
+      "path": "internal/server/web/dvd-player.wasm",
+      "sha256": "7be1efacb4276031722d8632a839b4f11500de6e23cb0dfa7dd6516e28961922"
+    },
+    {
+      "path": "build/wasm/generate_bluray_player_fixture.py",
+      "sha256": "b9440df9b32a6bc12442ca68cfe82251ef282bcc338ac76c7f4352155b18c533"
+    },
+    {
+      "path": "build/wasm/fixtures/bluray-player-minimal.iso",
+      "sha256": "56a9a8c347946a28244aa69d90f9b563c47bae01b7ba17d9c6abd94808e60712"
+    },
+    {
+      "path": "build/wasm/fixtures/bluray-player-interlaced.iso",
+      "sha256": "7e6f72c6f4155276b8391ff90093fe3c50f28295a96dfc5a8bde1a0efd010d53"
+    },
+    {
+      "path": "build/wasm/fixtures/bluray-player-uhd-hevc.iso",
+      "sha256": "0ff712eb1938fcc27b0293f32a5b6929199a64b74a2ef3cd6c6d44f619717028"
+    },
+    {
+      "path": "build/wasm/expected_bluray_player_fixture_sha256.txt",
+      "sha256": "29e76e0d53461fedfc656e04098833af01901033b19fdb74e90c529de8819b25"
+    },
+    {
+      "path": "build/wasm/bluray_bdmv_mode.h",
+      "sha256": "e66a3324a09bfee5fc64d91a292cd5f607180bb4cd19040704b2f2cb081bc080"
+    },
+    {
+      "path": "build/wasm/bluray_h264_sps.h",
+      "sha256": "9676b427ef984ede04ada98df5ce8b6c6cec12748beb65e30e39f9e600fd8127"
+    },
+    {
+      "path": "build/wasm/bluray_h264_sps_test.c",
+      "sha256": "d2864f1bc945dfabddbafd4a5c4433eada64b70c3f806fd324e2d8dc88c7263d"
+    },
+    {
+      "path": "build/wasm/bluray_hevc_sps.h",
+      "sha256": "36c7e57076de29aee904bedb87fc22d568224d4ce0fd5dad4c132b9dac83979c"
+    },
+    {
+      "path": "build/wasm/bluray_hevc_sps_test.c",
+      "sha256": "8e26fef7a66cef3acf481e9cd2dcfda87dbf666a2e2713a8772a7400a10c6974"
+    },
+    {
+      "path": "build/wasm/bluray_player.c",
+      "sha256": "ec65296ca1c01c997b80ab1397f672c1645750d9d536acb89b6cd6d97e8f0e0c"
+    },
+    {
+      "path": "build/wasm/bluray_player_test.mjs",
+      "sha256": "70b6203786194c3a80570110bb69c476b9cd283067dbae861b0c9c6e4efe9fba"
+    },
+    {
+      "path": "build/wasm/bluray_player_raw_test.mjs",
+      "sha256": "84ec696d77bc72b7b9664fe3769e91b640b5c7d1988f91fcab6c12d5074a600c"
+    },
+    {
+      "path": "build/wasm/expected_bluray_player_components.txt",
+      "sha256": "03da55d29888de4937bad28398e9e6a888c565abd260a1ce8ec036cbd3a1beae"
+    },
+    {
+      "path": "build/wasm/expected_bluray_player_imports.txt",
+      "sha256": "b6e6cfb9d566d8864ae02035ae7b9b08518e2b0260bd2e8ec997c6f59e9484dc"
+    },
+    {
+      "path": "build/wasm/build_bluray_player.sh",
+      "sha256": "3b1ad72f22a7d441b2167265ba59a1b20045aa360945a3c22bc736e3852fd9ae"
+    },
+    {
+      "path": "build/wasm/repro_bluray_player.sh",
+      "sha256": "4bf0a0e0b3fd07903b5a7b3cc594bf7f862d005e8b8979dba317e199d6248d90"
+    },
+    {
+      "path": "internal/server/web/bluray-player.js",
+      "sha256": "b0be3b6e9ef696baea7ade4b4f9a0c1c8e2a43866205cf963b5cbe4c37da171a"
+    },
+    {
+      "path": "internal/server/web/bluray-player.mjs",
+      "sha256": "22fbe6c88c9077eeefd2e995e709c69dc4e9910df4d21ad56af94e1cb680b9ff"
+    },
+    {
+      "path": "internal/server/web/bluray-player.wasm",
+      "sha256": "1916ad8a6c6c397323112f2ccad38b9fd74e30597b0bae655ea06ee81d6de1c6"
+    },
+    {
+      "path": "internal/server/webtest/bluray_player_generated_test.mjs",
+      "sha256": "f2049f602f4193d5af22ab57342104886f3d73e636bb5a48af4a440c86d86111"
+    },
+    {
+      "path": "internal/server/webtest/bluray_player_test.mjs",
+      "sha256": "68c07214f6fe13d71890f87a6fbc2d9ca3d9bcd2bf98d9958b9d52580ce85f46"
+    },
+    {
+      "path": "internal/server/web/bluray-video-mode.js",
+      "sha256": "eb7952ba775b5e850914a0911c773cbac60d3835ff938f2bf9c07d6c3887f333"
+    },
+    {
+      "path": "internal/server/webtest/bluray_video_mode_test.mjs",
+      "sha256": "88da8e1ba9bcc436b8c54cf2a4428e15848d4e7f3a098ade073e17645991b43c"
+    },
+    {
+      "path": "build/wasm/load_bluray_h264_fixture.mjs",
+      "sha256": "4deba559937417e13fe17c0b08b6390036d56e0f8e2227e0ec8c179a2fe3cf37"
+    },
+    {
+      "path": "build/wasm/generate_ffmpeg_h264_recovery_fixture.py",
+      "sha256": "a99efe2d7cc98ea632bfe0d4e49435e2cef632de960caa52f8aaa81ae336ae10"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_h264_recovery_fixture_sha256.txt",
+      "sha256": "27079f00951e1d37141069a562fbccf5b76c6ca7ba4ddced1b7b387ea1859cf1"
+    },
+    {
+      "path": "build/wasm/fixtures/ffmpeg-h264-open-gop-recovery.h264",
+      "sha256": "40aff65e2a3bba76427414344af5311e29fb9861566e768d367c9077534278d7"
+    },
+    {
+      "path": "build/wasm/ffmpeg_h264_decoder.c",
+      "sha256": "2bbe00025ff24acb8aa822659cf41c9d713b046a8faf58279ff5547a80336a87"
+    },
+    {
+      "path": "build/wasm/ffmpeg_h264_decoder_test.mjs",
+      "sha256": "113fa8874fb250eaa4970ad74a6511573b185c08d511a38df26d346e0f341238"
+    },
+    {
+      "path": "build/wasm/ffmpeg_h264_decoder_raw_test.mjs",
+      "sha256": "bc0cf30063d6099b53a84c3454034de27df7b8ea253eda2785103677e161048d"
+    },
+    {
+      "path": "build/wasm/ffmpeg_h264_open_gop_recovery_test.mjs",
+      "sha256": "bb3fdfd47611329f045347ba5a198f0d8a6f020f465d52085bc9e448e289b627"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_h264_decoder_components.txt",
+      "sha256": "cf834790c364b7d2e894291a5555d0e930b467025aed30df58cb36ad8942d42f"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_h264_decoder_imports.txt",
+      "sha256": "92a22118accff1e71e361ad58b6d6c56eea67069d5203cb11273d1db377f4d14"
+    },
+    {
+      "path": "build/wasm/build_ffmpeg_h264_decoder.sh",
+      "sha256": "09a36907b7c0530313a094024721b0f63ad6516fcc1a8d465a6ee8f26536f4e9"
+    },
+    {
+      "path": "build/wasm/repro_ffmpeg_h264_decoder.sh",
+      "sha256": "7f94e052081f4f7836230f6c9d5ee1afb94447072d58489968849fc3b89d771a"
+    },
+    {
+      "path": "build/wasm/ffmpeg_h264_decoder_benchmark.mjs",
+      "sha256": "337c7928177790c2268f807efa70d0e928799713ace0654f05b9716107f347eb"
+    },
+    {
+      "path": "internal/server/web/ffmpeg-h264-decoder.js",
+      "sha256": "9965b45f2f602326da1bb76a2130d913e996145965be09d353724beff0a562ce"
+    },
+    {
+      "path": "internal/server/web/ffmpeg-h264-decoder.mjs",
+      "sha256": "f2d0ddb8c3f61f706ce1e911e63e820014d4c5dbc166ae064e8cb42bc57371d0"
+    },
+    {
+      "path": "internal/server/web/ffmpeg-h264-decoder.wasm",
+      "sha256": "63b933986ebb4e1515d4bc63300554d154179968fb2980d76cfb74b6aa78a40a"
+    },
+    {
+      "path": "internal/server/webtest/ffmpeg_h264_decoder_test.mjs",
+      "sha256": "d5d0fd75320530f4a8d454e58d589c5532cc7c44d2c779d6fc8ed70df6512969"
+    },
+    {
+      "path": "internal/server/webtest/fake_ffmpeg_h264_decoder_module.mjs",
+      "sha256": "1a5182f33019b479fc43d432da4c61f91ef6de6167a94818d25b88f603d584c3"
+    },
+    {
+      "path": "build/wasm/ffmpeg_video_decoder.c",
+      "sha256": "6f98ca94e63ba98a08a91571620e1f3edd49721ac1fb085b2f125d7361bcf225"
+    },
+    {
+      "path": "build/wasm/ffmpeg_video_decoder_test.mjs",
+      "sha256": "a032cacc79b819522bd2affa3e6857a75cc39b9e19fbe326ac23f8f7652ff226"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_video_decoder_components.txt",
+      "sha256": "e16affa5487c4b071188b341f96a005a46d69f6aa574ec78b79ba14709e31e01"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_video_decoder_imports.txt",
+      "sha256": "74d97f10b2e0f38c34b51e640d1e80c8818b4874ea2289c137427d06b2ff25d6"
+    },
+    {
+      "path": "build/wasm/build_ffmpeg_video_decoder.sh",
+      "sha256": "5bef7994cb2244cb74b0f5c489ed7a2e220a0e0359b2b2900c4ae03629f30699"
+    },
+    {
+      "path": "build/wasm/repro_ffmpeg_video_decoder.sh",
+      "sha256": "196ec3bd8f4b8aa7489e2fd86fb382631b5483ac8f108415808caa26c5a2a38f"
+    },
+    {
+      "path": "internal/server/web/ffmpeg-video-decoder.js",
+      "sha256": "1617979b9cd7735ac02e815e97504bb49ac4090b83be8f09ff15abc93b6c59e8"
+    },
+    {
+      "path": "internal/server/web/ffmpeg-video-decoder.mjs",
+      "sha256": "9ceb623431d4f14a43e7a4ab3129d1a04109628b7dc07b6e533c8a0b81551fae"
+    },
+    {
+      "path": "internal/server/web/ffmpeg-video-decoder.wasm",
+      "sha256": "7fde4ffb05d54bd4b9d05933c1186e82cf064dd006e33b2df9aa5cef9c5eeacb"
+    },
+    {
+      "path": "internal/server/webtest/fake_ffmpeg_video_decoder_module.mjs",
+      "sha256": "098a18101b8ae91a8d1c72df30c1db76c6126fe1afe0443eca9d01c59743c4ad"
+    },
+    {
+      "path": "build/wasm/expected_imports.txt",
+      "sha256": "b50e39dea48545481dcff8429214bd94569e861c0e92b6f04d22115deaad63b7"
+    },
+    {
+      "path": "build/wasm/expected_bluray_imports.txt",
+      "sha256": "6e8d7f11ecec8ee90d5c63bc42ab2e8a985de3bf50114dfc8ff22118a03d4b3c"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_components.txt",
+      "sha256": "1be9e61857dc7515265251d5325a56084ab37ced503fc36e4551bb53b30888dd"
+    },
+    {
+      "path": "build/wasm/expected_ffmpeg_imports.txt",
+      "sha256": "211718de75cde64f3e07aa08031bf485d4b3cc38df957d4ca90d07545a43fc21"
+    },
+    {
+      "path": "build/wasm/build_dvd.sh",
+      "sha256": "f37d9b2d91993ca8fce041b11bc56ff3909c4ae97d6614c06e6c600bcac20da1"
+    },
+    {
+      "path": "build/wasm/build_bluray.sh",
+      "sha256": "aff996d1e67e688843da6afb47e754d1d726654543d05654891e385855440f75"
+    },
+    {
+      "path": "build/wasm/build_ffmpeg.sh",
+      "sha256": "72152710f24129071cd5138a935372207a9eb974aefa28f1f9bbb2c6e60ee68c"
+    },
+    {
+      "path": "build/wasm/repro_check.sh",
+      "sha256": "432aabe2f6e6a93608f37454ba8619eb9024f28f806fe1562da1b4bd0dc14eae"
+    },
+    {
+      "path": "build/wasm/repro_bluray.sh",
+      "sha256": "f0e7d9a0e973acf93d939459a9774f627cbe88f18996db8ef4446390b3f518a7"
+    },
+    {
+      "path": "build/wasm/native_ffmpeg_compile_check.sh",
+      "sha256": "1218ffb03dc906a989367b43fd7684614358b928af8f8e440a0cbe3a60081ebb"
+    },
+    {
+      "path": "build/wasm/repro_ffmpeg.sh",
+      "sha256": "e73e2e0f701b5e4c7871c7bbcc2378cf4501a9abd42343d50c1993f9c5ecce28"
+    },
+    {
+      "path": "build/wasm/container_build.sh",
+      "sha256": "878fa304a39cf69a11a38ea84f7e883b022a524956c9a4d6788bfc22527e3d07"
+    },
+    {
+      "path": "build/wasm/toolchain.lock",
+      "sha256": "6fc04e5c42ce5d0a9c5aa69f1f680f76196211a6a23bb549ba02186eaeff0572"
+    },
+    {
+      "path": "build/wasm/include/libdvdread/config.h",
+      "sha256": "c8e0d4a26310e9e0ba3d88e224af19fca3c337c72f41b54f1552da676c671c58"
+    },
+    {
+      "path": "build/wasm/include/libdvdread/dvdread/version.h",
+      "sha256": "f30d01b85167a65659ffd3e3dbabb14a696d645e45fbd9d04f55d50e6b0b5bf5"
+    },
+    {
+      "path": "build/wasm/include/libdvdnav/config.h",
+      "sha256": "01bc6d09822993586b123a9497a837d175207d109f7ac949412ba6f05b391cef"
+    },
+    {
+      "path": "build/wasm/include/libdvdnav/dvdnav/version.h",
+      "sha256": "62e7ea5ee399925921ab044413c4d4f08bfab848140d98676edabbaea06c7751"
+    },
+    {
+      "path": "build/wasm/include/libbluray/config.h",
+      "sha256": "6d21290795964dcd5f7ab510697aa17e744a62ba5e56fa8d6e3acb8647ee09af"
+    },
+    {
+      "path": "build/wasm/include/libbluray/libbluray/bluray-version.h",
+      "sha256": "dea8b46a40bca1610581f6f3aa7a251b6b206cdbaf7fd1bde7e66f6bc2364afd"
+    },
+    {
+      "path": "build/wasm/include/libudfread/config.h",
+      "sha256": "768701c273376ba419f7a3cdddff0f28145a9df5147c3849467587a8829368f2"
+    },
+    {
+      "path": "build/wasm/include/libudfread/udfread/udfread-version.h",
+      "sha256": "0999eb92ab8c1155b00a23df80d209515c3838425d6a5b7efef492fbb6817bfc"
+    }
+  ],
+  "components": [
+    {
+      "name": "libdvdread",
+      "upstream": {
+        "url": "https://code.videolan.org/videolan/libdvdread.git",
+        "commit": "0f30df53125b564ef45903714403ce0a1e6c5e9e",
+        "commit_url": "https://code.videolan.org/videolan/libdvdread/-/commit/0f30df53125b564ef45903714403ce0a1e6c5e9e",
+        "commit_time": "2026-08-21T21:50:20+02:00",
+        "declared_version": "7.1.1",
+        "release_tag": null,
+        "nearest_verified_ancestor_tag": "7.1.1",
+        "nearest_verified_ancestor_commit": "8e43bfea6cc731f48902ce55e41c540b497b6a84",
+        "commits_after_ancestor": 125,
+        "ancestry_verification": "VideoLAN GitLab compare API, checked 2026-09-05",
+        "archive_url": "https://code.videolan.org/videolan/libdvdread/-/archive/0f30df53125b564ef45903714403ce0a1e6c5e9e/libdvdread-0f30df53125b564ef45903714403ce0a1e6c5e9e.tar.gz",
+        "archive_sha256": "51a8e9192363753e8aadee37de97a196200237ea7c35d232727cb82eadf5dc6e",
+        "signature_verification": "No exact release tag/archive signature; GitLab commit-signature API returned HTTP 404 on 2026-09-05"
+      },
+      "source": {
+        "path": "third_party/src/libdvdread",
+        "tree_sha256": "0b427b523cf9bc8a212e110db187949b01ef9e9ac4bf90f04b56013070773751"
+      },
+      "license": {
+        "expression": "GPL-2.0-or-later",
+        "files": [
+          {
+            "path": "third_party/src/libdvdread/COPYING",
+            "sha256": "d6cb0e9e560f51085556949a84af12b79a00f10ab8b66c752537faf7cd665572"
+          },
+          {
+            "path": "third_party/licenses/libdvdread/COPYING",
+            "sha256": "d6cb0e9e560f51085556949a84af12b79a00f10ab8b66c752537faf7cd665572"
+          }
+        ]
+      },
+      "patches": {
+        "series": "third_party/patches/libdvdread/series",
+        "ordered": [
+          {
+            "file": "0001-add-clear-only-build-mode.patch",
+            "sha256": "2332ec2ddb8ff85dc68215096bea248bf17b67e2af103a516b0c1f7482a99a03"
+          },
+          {
+            "file": "0002-skip-empty-stream2-probe.patch",
+            "sha256": "4ab3b41f0b027619d4a30d717863ec2b185c40561d3fc7a3102bc4b7ffe7a52e"
+          },
+          {
+            "file": "0003-clear-only-disable-fallback-tty-logger.patch",
+            "sha256": "80e89c75713ca62046beee281365149782043844c8823fd367ace169370a364f"
+          }
+        ],
+        "patch_set_tree_sha256": "03d48081ccdd93da632ac2c3ac322f2afe01729b42e87f0877eddceec5d14fec"
+      },
+      "build": {
+        "recipe": "build/wasm/build_dvd.sh",
+        "recipe_sha256": "f37d9b2d91993ca8fce041b11bc56ff3909c4ae97d6614c06e6c600bcac20da1",
+        "toolchain_digest": "sha256:96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+        "features": {
+          "static_library": true,
+          "stream_callbacks": true,
+          "negative_callback_runtime": true,
+          "negative_callback_no_host_imports": true,
+          "clear_only_missing_logger_noop": true,
+          "fallback_tty": false,
+          "libdvdcss": false,
+          "libaacs": false,
+          "libbdplus": false,
+          "bd_j": false,
+          "nonfree": false,
+          "docs": false,
+          "pthread_build": false
+        }
+      },
+      "security_advisory_location": "https://code.videolan.org/videolan/libdvdread/-/issues",
+      "last_reviewed": "2026-09-06"
+    },
+    {
+      "name": "libdvdnav",
+      "upstream": {
+        "url": "https://code.videolan.org/videolan/libdvdnav.git",
+        "commit": "8147ccd35e5aae4afdd21171cf7b6b4d8f179d28",
+        "commit_url": "https://code.videolan.org/videolan/libdvdnav/-/commit/8147ccd35e5aae4afdd21171cf7b6b4d8f179d28",
+        "commit_time": "2026-08-21T19:39:58+02:00",
+        "declared_version": "7.0.1",
+        "release_tag": null,
+        "nearest_verified_ancestor_tag": "7.0.0",
+        "nearest_verified_ancestor_commit": "38238caf599dc9405eddf1531c858c725015f7764",
+        "commits_after_ancestor": 18,
+        "ancestry_verification": "VideoLAN GitLab compare API, checked 2026-09-05",
+        "archive_url": "https://code.videolan.org/videolan/libdvdnav/-/archive/8147ccd35e5aae4afdd21171cf7b6b4d8f179d28/libdvdnav-8147ccd35e5aae4afdd21171cf7b6b4d8f179d28.tar.gz",
+        "archive_sha256": "c79e47e5fb0523a3a8d6a62d9ec2e5b734eecea20733cacb0d69a2731b29f63f",
+        "signature_verification": "No exact release tag/archive signature; GitLab commit-signature API returned HTTP 404 on 2026-09-05"
+      },
+      "source": {
+        "path": "third_party/src/libdvdnav",
+        "tree_sha256": "4145fc5bdd26863afa3bb10a15f1c0e8111772870e8be4d03d286b7d0ee46c34"
+      },
+      "license": {
+        "expression": "GPL-2.0-or-later",
+        "files": [
+          {
+            "path": "third_party/src/libdvdnav/COPYING",
+            "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+          },
+          {
+            "path": "third_party/licenses/libdvdnav/COPYING",
+            "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+          }
+        ]
+      },
+      "patches": {
+        "series": "third_party/patches/libdvdnav/series",
+        "ordered": [],
+        "patch_set_tree_sha256": "4145fc5bdd26863afa3bb10a15f1c0e8111772870e8be4d03d286b7d0ee46c34"
+      },
+      "build": {
+        "recipe": "build/wasm/build_dvd.sh",
+        "recipe_sha256": "f37d9b2d91993ca8fce041b11bc56ff3909c4ae97d6614c06e6c600bcac20da1",
+        "toolchain_digest": "sha256:96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+        "features": {
+          "static_library": true,
+          "stream_callbacks": true,
+          "negative_callback_runtime": true,
+          "negative_callback_no_host_imports": true,
+          "libdvdcss": false,
+          "libaacs": false,
+          "libbdplus": false,
+          "bd_j": false,
+          "nonfree": false,
+          "docs": false,
+          "pthread_build": false
+        }
+      },
+      "security_advisory_location": "https://code.videolan.org/videolan/libdvdnav/-/issues",
+      "last_reviewed": "2026-09-05"
+    },
+    {
+      "name": "libbluray",
+      "upstream": {
+        "url": "https://code.videolan.org/videolan/libbluray.git",
+        "commit": "d75c88e54c893e5cbf4c61d356477655eb435769",
+        "commit_url": "https://code.videolan.org/videolan/libbluray/-/commit/d75c88e54c893e5cbf4c61d356477655eb435769",
+        "commit_time": "2026-07-17T11:55:51+02:00",
+        "declared_version": "1.5.0",
+        "release_tag": "1.5.0",
+        "annotated_tag_object": "d468a3ac8bf4d9c04739962c44d365debbea54a1",
+        "tag_metadata_verification": "VideoLAN GitLab tags API, checked 2026-09-05",
+        "archive_url": "https://download.videolan.org/pub/videolan/libbluray/1.5.0/libbluray-1.5.0.tar.xz",
+        "archive_sha256": "f676408e91a5d321abf8b8d4dfdae36205c297dab5c54c3ec519639025f474a2",
+        "published_checksum_url": "https://download.videolan.org/pub/videolan/libbluray/1.5.0/libbluray-1.5.0.tar.xz.sha256",
+        "signature_url": "https://download.videolan.org/pub/videolan/libbluray/1.5.0/libbluray-1.5.0.tar.xz.asc",
+        "signing_key_url": "https://download.videolan.org/pub/videolan/keys/7180713BE58D1ADC.asc",
+        "signing_key_fingerprint": "65F7C6B4206BD057A7EB73787180713BE58D1ADC",
+        "signature_verification": "GnuPG VALIDSIG on 2026-09-05 using the key from VideoLAN; signature created 2026-07-17T10:06:18Z before the key expired 2026-08-01T20:08:16Z",
+        "provenance_files": [
+          {
+            "path": "third_party/provenance/libbluray/libbluray-1.5.0.tar.xz.sha256",
+            "sha256": "9bd690c899a9acc56e9d3e55a1e5f431221b2e75201aac5ba5f67446952eda8f"
+          },
+          {
+            "path": "third_party/provenance/libbluray/libbluray-1.5.0.tar.xz.asc",
+            "sha256": "4790bdc28c2efb1872383cc8afc5add3b274212cd88811ad97444f63b9573778"
+          },
+          {
+            "path": "third_party/provenance/libbluray/7180713BE58D1ADC.asc",
+            "sha256": "82a27c5d47af661728c0682608e8b65df1a7c2fc6484741911f1e3ca57b1da44"
+          },
+          {
+            "path": "third_party/provenance/libbluray/tag-1.5.0.json",
+            "sha256": "f2f4681f141782bf5a3629858fef3e4cef6a054fcaaa7fa61721fe4db3de7ee2"
+          }
+        ]
+      },
+      "source": {
+        "path": "third_party/src/libbluray",
+        "tree_sha256": "89bf5ee541432b8bf6c1af7bb6c6c3b63abea482e606e140aace2669f4c409f6",
+        "archive_normalization": "Removed only top-level .gitmodules metadata; the release archive already expands contrib/libudfread as regular files and no nested Git state is retained"
+      },
+      "license": {
+        "expression": "LGPL-2.1-or-later",
+        "files": [
+          {
+            "path": "third_party/src/libbluray/COPYING",
+            "sha256": "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d"
+          },
+          {
+            "path": "third_party/licenses/libbluray/COPYING",
+            "sha256": "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d"
+          },
+          {
+            "path": "third_party/src/libbluray/contrib/libudfread/COPYING",
+            "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+          },
+          {
+            "path": "third_party/licenses/libbluray/libudfread-COPYING",
+            "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+          }
+        ],
+        "unbuilt_bundled_source": {
+          "name": "ASM",
+          "expression": "BSD-3-Clause",
+          "license_path": "third_party/licenses/libbluray/asm-LICENSE.txt",
+          "license_sha256": "293b6af371eee28b0ff16f0334ea19e20a3d5522143faa4b95b346855507879a"
+        }
+      },
+      "patches": {
+        "series": "third_party/patches/libbluray/series",
+        "ordered": [
+          {
+            "file": "0001-add-clear-only-single-thread-build-mode.patch",
+            "sha256": "48f1a7dd62c8a47a9c24fb70ae40b0ea81afafbdd3ee53832186556a57f4d89b"
+          },
+          {
+            "file": "0002-add-sector-read-bridge.patch",
+            "sha256": "7601a03dc43cbf7bbfa5b89a2ea61a69aa7a092ab42caa4d60a9860472775dfc"
+          },
+          {
+            "file": "0003-clear-only-disable-stdio-logging.patch",
+            "sha256": "6d492dfdc5eb8ccc4bdb0ed74e12882bcbfad3265578eff4b5aaa0d5e8c8b1bb"
+          },
+          {
+            "file": "0004-clear-only-disable-local-properties.patch",
+            "sha256": "0f3ea0c8179eb703a1d1b7d0f33951401c35a76133affd5e5066b4db64e95147"
+          }
+        ],
+        "patch_set_tree_sha256": "cbad2ffb64fdcfdfc1b6475e537a534b7e8a568e935cf7d9ab0e84ab311f8df3"
+      },
+      "build": {
+        "recipe": "build/wasm/build_bluray.sh",
+        "recipe_sha256": "aff996d1e67e688843da6afb47e754d1d726654543d05654891e385855440f75",
+        "toolchain_digest": "sha256:96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+        "features": {
+          "static_library": true,
+          "stream_callbacks": true,
+          "libdvdcss": false,
+          "libaacs": false,
+          "libbdplus": false,
+          "bd_j": false,
+          "bdjo_data_parser": true,
+          "nonfree": false,
+          "docs": false,
+          "pthread_build": false,
+          "bundled_libudfread": "1.2.0",
+          "block_size": 2048,
+          "sector_device_import": "env.laserweb_sector_read_blocks",
+          "synchronous_sector_hook": true,
+          "exact_block_return_required": true,
+          "failed_read_zeroes_destination": true,
+          "bridge_canary_blocks": 1,
+          "sector_device_sab_canary": true,
+          "positive_udf_stream_probe": true,
+          "positive_sector_device_sab_probe": true,
+          "protection_detection": "marker-file-existence-only",
+          "decryptor_or_key_path": false,
+          "all_symbol_backend_scan": true,
+          "key_path_string_scan": true,
+          "stdio_logging": false,
+          "local_playlist_properties": false,
+          "property_storage_probe_no_host_imports": true,
+          "malformed_udf_host_imports": "sector-device-only",
+          "protected_title_enumeration": false,
+          "clear_disc_classification": true,
+          "title_catalog_requires_positive_count": true,
+          "production_adapter": "internal/server/web/bluray-probe.js",
+          "production_adapter_version_code": 10500,
+          "embedded_module": "internal/server/web/bluray-smoke.mjs",
+          "embedded_wasm": "internal/server/web/bluray-smoke.wasm",
+          "embedded_wasm_size": 65195,
+          "embedded_wasm_sha256": "f5dbe04fcc4863be4c57fff23a2e6cd913e52a129a58a3250607e0ed05a18c12",
+          "fixture_path": "build/wasm/fixtures/bluray-minimal.iso",
+          "fixture_generator": "build/wasm/generate_bluray_fixture.py",
+          "fixture_empty_playlist_directory": true,
+          "fixture_size": 872448,
+          "fixture_sha256": "3eed8248302f69ae156e844c4256f8def39c18fb3ab62e56190d112730a1a2bc"
+        }
+      },
+      "security_advisory_location": "https://code.videolan.org/videolan/libbluray/-/issues",
+      "last_reviewed": "2026-09-08"
+    },
+    {
+      "name": "ffmpeg",
+      "upstream": {
+        "url": "https://git.ffmpeg.org/ffmpeg.git",
+        "declared_version": "9.0.1",
+        "release_tag": "n9.0.1",
+        "release_date": "2026-08-12",
+        "archive_url": "https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz",
+        "archive_sha256": "cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635",
+        "signature_url": "https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz.asc",
+        "signing_key_url": "https://ffmpeg.org/ffmpeg-devel.asc",
+        "signing_key_fingerprint": "FCF986EA15E6E293A5644F10B4322F04D67658D8",
+        "signature_verification": "GnuPG VALIDSIG on 2026-09-05 using the release-key fingerprint published by ffmpeg.org; signature created 2026-08-12T03:42:43Z",
+        "provenance_files": [
+          {
+            "path": "third_party/provenance/ffmpeg/ffmpeg-9.0.1.tar.xz.sha256",
+            "sha256": "b95887237b0221ef81db1cc839d495834633a3a8dc294a83309b59550d5eeeb4"
+          },
+          {
+            "path": "third_party/provenance/ffmpeg/ffmpeg-9.0.1.tar.xz.asc",
+            "sha256": "b613a00005232a1245ace7080088781ac23a916119d3e5b0d6c042368eee0177"
+          },
+          {
+            "path": "third_party/provenance/ffmpeg/ffmpeg-devel.asc",
+            "sha256": "397b3becedcd5a98769967ff1ff8501ddc89f8368b8f766e4701377d7dbaabe5"
+          }
+        ]
+      },
+      "source": {
+        "path": "third_party/src/ffmpeg",
+        "tree_sha256": "f2b08b81e512fdd834254e6a92304422bc0506bdbafd6ad9d36ccb93610f0cb4",
+        "archive_normalization": "Removed only the outer ffmpeg-9.0.1 archive directory; all signed release contents are retained byte-for-byte"
+      },
+      "license": {
+        "expression": "LGPL-2.1-or-later",
+        "files": [
+          {
+            "path": "third_party/src/ffmpeg/LICENSE.md",
+            "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+          },
+          {
+            "path": "third_party/src/ffmpeg/COPYING.LGPLv2.1",
+            "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+          },
+          {
+            "path": "third_party/src/ffmpeg/COPYING.LGPLv3",
+            "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+          },
+          {
+            "path": "third_party/licenses/ffmpeg/LICENSE.md",
+            "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+          },
+          {
+            "path": "third_party/licenses/ffmpeg/COPYING.LGPLv2.1",
+            "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+          },
+          {
+            "path": "third_party/licenses/ffmpeg/COPYING.LGPLv3",
+            "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+          }
+        ]
+      },
+      "patches": {
+        "series": "third_party/patches/ffmpeg/series",
+        "ordered": [
+          {
+            "file": "0001-dvdvideo-link-language-table.patch",
+            "sha256": "7ef789f29b9a594181fefff1d48c3f55847844521809d5ebbd36620d3d003788"
+          },
+          {
+            "file": "0002-dvdvideo-use-tmap-seek.patch",
+            "sha256": "6b2ccfb81254250824d952dcf359ca179eeb316ce174f7749607252e38ee587d"
+          },
+          {
+            "file": "0003-add-compile-time-host-logging-cutoff.patch",
+            "sha256": "5ec0b99cd1115e51d89f197af747e51a3b544e0d9b77b1fd35ee98e17031eab2"
+          },
+          {
+            "file": "0004-restrict-decoder-only-option-parsers.patch",
+            "sha256": "854cb272463da6c577979e0aec1bcb878608d43978bf9c37223e67acf3f818d9"
+          }
+        ],
+        "patch_set_tree_sha256": "060559849035489919d9521fb031eda11cb2da79aed2c7bdbe0d2323c650d9a6"
+      },
+      "build": {
+        "recipe": "build/wasm/build_ffmpeg.sh",
+        "recipe_sha256": "72152710f24129071cd5138a935372207a9eb974aefa28f1f9bbb2c6e60ee68c",
+        "toolchain_digest": "sha256:96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+        "features": {
+          "static_library": true,
+          "custom_avio": true,
+          "positive_custom_avio_eof": true,
+          "positive_mpeg2video_decode": true,
+          "positive_ac3_decode": true,
+          "positive_probe_denies_io_imports": true,
+          "probes_call_no_host_imports_after_ctors": true,
+          "forced_stream_codec_ids": true,
+          "fixture_path": "build/wasm/fixtures/ffmpeg-positive.mpg",
+          "fixture_generator": "build/wasm/generate_ffmpeg_fixture.py",
+          "fixture_size": 4096,
+          "fixture_sha256": "d6d352168c3018a42e84735a11a6fc32b18030aabff8fa715f109519963cbb1f",
+          "fixture_mpeg2_frames": 2,
+          "fixture_ac3_frames": 2,
+          "fixture_ac3_samples": 3072,
+          "libdvdcss": false,
+          "libaacs": false,
+          "libbdplus": false,
+          "bd_j": false,
+          "nonfree": false,
+          "gpl": false,
+          "version3": false,
+          "network": false,
+          "protocols": false,
+          "devices": false,
+          "filters": false,
+          "encoders": false,
+          "muxers": false,
+          "programs": false,
+          "docs": false,
+          "pthread_build": false,
+          "assembly": false,
+          "emscripten_filesystem": false,
+          "filesystem_shaped_imports": true,
+          "negative_probe_denies_io_imports": true,
+          "enabled_components": [
+            "mpeg2video_decoder",
+            "ac3_decoder",
+            "ac3_parser",
+            "mpegvideo_parser",
+            "mpegps_demuxer",
+            "mpegts_demuxer"
+          ]
+        },
+        "dvd_player_target": {
+          "recipe": "build/wasm/build_dvd_player.sh",
+          "recipe_sha256": "3384fb4bf65330d4baa5b1542172aa7ba3e8e8d744755c25e104edb097650e3f",
+          "license_expression": "GPL-2.0-or-later",
+          "features": {
+            "gpl": true,
+            "version3": false,
+            "nonfree": false,
+            "libdvdread": true,
+            "libdvdnav": true,
+            "libdvdcss": false,
+            "libaacs": false,
+            "libbdplus": false,
+            "network": false,
+            "protocols": false,
+            "devices": false,
+            "filters": false,
+            "encoders": false,
+            "muxers": false,
+            "programs": false,
+            "docs": false,
+            "pthread_build": false,
+            "assembly": false,
+            "emscripten_filesystem": false,
+            "filesystem_shaped_imports": true,
+            "clear_only": true,
+            "sector_import": "env.laserweb_sector_read_blocks(i32,i32,i32)->i32",
+            "sector_import_count": 1,
+            "total_import_count": 19,
+            "production_adapter": "internal/server/web/dvd-player.js",
+            "production_adapter_options": [
+              "laserwebSectorBridgeError",
+              "laserwebSectorReadBlocks"
+            ],
+            "positive_title_navigation": true,
+            "positive_mpeg1video_decode": true,
+            "positive_mpeg2video_decode": true,
+            "positive_pcm_dvd_decode": true,
+            "positive_ac3_decode": true,
+            "mpeg_audio_decode": true,
+            "dts_audio_decode": true,
+            "swresample_fltp_output": true,
+            "positive_production_adapter_sector_device_sab": true,
+            "content_dependent_null_logger_no_host_io": true,
+            "fallback_tty": false,
+            "physical_node_clear_dvd_decode": true,
+            "physical_browser_clear_dvd_playback": true,
+            "physical_browser": "Chrome 151",
+            "physical_browser_sample_seconds": 8,
+            "physical_video_width": 720,
+            "physical_video_height": 480,
+            "physical_nonblack_frame": true,
+            "physical_audio_scheduled": true,
+            "physical_clean_stop": true,
+            "physical_retained_payload_bytes": 0,
+            "fixture_path": "build/wasm/fixtures/dvd-video-minimal.iso",
+            "fixture_generator": "build/wasm/generate_dvd_fixture.py",
+            "fixture_size": 1019904,
+            "fixture_sectors": 498,
+            "fixture_sha256": "313d702c7ffd3055c8013e09e24890b975c4b5c20dc5e8c55d4ada52af054c3f",
+            "fixture_video_frames": 36,
+            "decoded_audio_frames": 37,
+            "positive_read10_commands": 10,
+            "positive_read10_sectors": 320,
+            "embedded_module": "internal/server/web/dvd-player.mjs",
+            "embedded_module_size": 53660,
+            "embedded_module_sha256": "73d6be0bdc496e91537e0aa642966023f39e2ea8680dbb7f684466df645524b8",
+            "embedded_wasm": "internal/server/web/dvd-player.wasm",
+            "embedded_wasm_size": 988608,
+            "embedded_wasm_sha256": "7be1efacb4276031722d8632a839b4f11500de6e23cb0dfa7dd6516e28961922",
+            "enabled_components": [
+              "mpeg1video_decoder",
+              "mpeg2video_decoder",
+              "pcm_dvd_decoder",
+              "ac3_decoder",
+              "mp1_decoder",
+              "mp2_decoder",
+              "dca_decoder",
+              "ac3_parser",
+              "mpegaudio_parser",
+              "dca_parser",
+              "mpegvideo_parser",
+              "mpegps_demuxer",
+              "mpegvideo_demuxer",
+              "dvdvideo_demuxer"
+            ]
+          }
+        },
+        "bluray_player_target": {
+          "recipe": "build/wasm/build_bluray_player.sh",
+          "recipe_sha256": "13d2d722370d28b5287a54710b83fe58293dd0b78421b22554d4e7939928634c",
+          "license_expression": "LGPL-2.1-or-later",
+          "features": {
+            "gpl": false,
+            "version3": false,
+            "nonfree": false,
+            "libbluray": true,
+            "bundled_libudfread": true,
+            "libaacs": false,
+            "libbdplus": false,
+            "bd_j": false,
+            "network": false,
+            "protocols": false,
+            "devices": false,
+            "filters": false,
+            "encoders": false,
+            "muxers": false,
+            "programs": false,
+            "docs": false,
+            "pthread_build": false,
+            "assembly": false,
+            "emscripten_filesystem": false,
+            "filesystem_shaped_imports": true,
+            "clear_only": true,
+            "sector_import": "env.laserweb_sector_read_blocks(i32,i32,i32)->i32",
+            "sector_import_count": 1,
+            "total_import_count": 19,
+            "raw_positive_denies_fd_and_path_imports": true,
+            "production_adapter": "internal/server/web/bluray-player.js",
+            "production_adapter_options": [
+              "laserwebSectorBridgeError",
+              "laserwebSectorReadBlocks"
+            ],
+            "positive_title_navigation": true,
+            "positive_h264_annex_b_access_units": true,
+            "positive_hevc_annex_b_access_units": true,
+            "mpeg1_mpeg2_vc1_access_units": true,
+            "h264_software_decoder": false,
+            "browser_webcodecs_h264_boundary": true,
+            "browser_webcodecs_hevc_boundary": true,
+            "positive_ac3_fltp_decode": true,
+            "pcm_bluray_eac3_truehd_mpeg_dts_decode": true,
+            "swresample_fltp_output": true,
+            "positive_seek_and_title_reopen": true,
+            "positive_browser_adapter_fixture_eof": true,
+            "physical_browser_clear_bluray_playback": false,
+            "initial_memory_bytes": 16777216,
+            "maximum_memory_bytes": 201326592,
+            "stack_bytes": 1048576,
+            "maximum_coded_width": 3840,
+            "maximum_coded_height": 2160,
+            "required_pixel_formats": ["yuv420p-8-bit", "yuv420p10le-10-bit"],
+            "conventional_2d_bdmv_primary_video_mode_count": 14,
+            "conventional_2d_bdmv_primary_video_raster_count": 5,
+            "fixture_path": "build/wasm/fixtures/bluray-player-minimal.iso",
+            "fixture_generator": "build/wasm/generate_bluray_player_fixture.py",
+            "fixture_size": 1835008,
+            "fixture_sectors": 896,
+            "fixture_sha256": "56a9a8c347946a28244aa69d90f9b563c47bae01b7ba17d9c6abd94808e60712",
+            "fixture_titles": 1,
+            "fixture_h264_profile": "High",
+            "fixture_h264_level_idc": 41,
+            "fixture_video_frames": 24,
+            "decoded_audio_frames": 32,
+            "fixture_audio_layout": "5.1(side)",
+            "interlaced_fixture_path": "build/wasm/fixtures/bluray-player-interlaced.iso",
+            "interlaced_fixture_sha256": "7e6f72c6f4155276b8391ff90093fe3c50f28295a96dfc5a8bde1a0efd010d53",
+            "interlaced_fixture_duration_ms": 1001,
+            "interlaced_fixture_video_frames": 30,
+            "interlaced_fixture_audio_frames": 32,
+            "interlaced_fixture_scan": "1080i-30000/1001-top-field-first-MBAFF",
+            "interlaced_fixture_unique_pts": true,
+            "interlaced_fixture_b_frame_reordering": true,
+            "uhd_fixture_path": "build/wasm/fixtures/bluray-player-uhd-hevc.iso",
+            "uhd_fixture_sha256": "0ff712eb1938fcc27b0293f32a5b6929199a64b74a2ef3cd6c6d44f619717028",
+            "uhd_fixture_video_frames": 24,
+            "uhd_fixture_audio_frames": 32,
+            "uhd_fixture_scan": "2160p-24-main10-high-tier",
+            "embedded_module": "internal/server/web/bluray-player.mjs",
+            "embedded_module_size": 68218,
+            "embedded_module_sha256": "22fbe6c88c9077eeefd2e995e709c69dc4e9910df4d21ad56af94e1cb680b9ff",
+            "embedded_wasm": "internal/server/web/bluray-player.wasm",
+            "embedded_wasm_size": 1145311,
+            "embedded_wasm_sha256": "1916ad8a6c6c397323112f2ccad38b9fd74e30597b0bae655ea06ee81d6de1c6",
+            "enabled_components": [
+              "extract_extradata_bsf",
+              "pcm_bluray_decoder",
+              "ac3_decoder",
+              "eac3_decoder",
+              "truehd_decoder",
+              "mp1_decoder",
+              "mp2_decoder",
+              "dca_decoder",
+              "ac3_parser",
+              "dca_parser",
+              "h264_parser",
+              "hevc_parser",
+              "vc1_parser",
+              "mpegvideo_parser",
+              "mpegaudio_parser",
+              "mlp_parser",
+              "mpegts_demuxer"
+            ]
+          }
+        },
+        "h264_decoder_fallback_target": {
+          "recipe": "build/wasm/build_ffmpeg_h264_decoder.sh",
+          "recipe_sha256": "09a36907b7c0530313a094024721b0f63ad6516fcc1a8d465a6ee8f26536f4e9",
+          "license_expression": "LGPL-2.1-or-later",
+          "features": {
+            "standalone_wasm": true,
+            "libavcodec": true,
+            "libavutil": true,
+            "h264_decoder": true,
+            "h264_parser": false,
+            "avformat": false,
+            "swscale": false,
+            "audio": false,
+            "disc_decryption": false,
+            "gpl": false,
+            "version3": false,
+            "nonfree": false,
+            "network": false,
+            "protocols": false,
+            "devices": false,
+            "filters": false,
+            "encoders": false,
+            "muxers": false,
+            "programs": false,
+            "docs": false,
+            "pthread_build": true,
+            "decoder_threads": 4,
+            "pthread_pool_size": 4,
+            "decoder_thread_types": ["frame", "slice"],
+            "assembly": true,
+            "simd128": true,
+            "size_optimized_decoder_paths": false,
+            "optimization_level": "O3",
+            "emscripten_filesystem": false,
+            "filesystem_shaped_imports": false,
+            "complete_annex_b_access_units": true,
+            "presentation_order_output": true,
+            "b_frame_pts_duration_copy_opaque": true,
+            "output_format": "bounded-I420-yuv420p-8-bit",
+            "conventional_2d_bdmv_primary_video_mode_count": 14,
+            "stored_rasters": [
+              "1920x1080",
+              "1440x1080",
+              "1280x720",
+              "720x480",
+              "720x576"
+            ],
+            "maximum_access_unit_bytes": 4194304,
+            "initial_memory_bytes": 134217728,
+            "maximum_memory_bytes": 134217728,
+            "stack_bytes": 1048576,
+            "total_import_count": 17,
+            "imports": [
+              "env.memory",
+              "env._abort_js",
+              "env.__assert_fail",
+              "env._emscripten_thread_set_strongref",
+              "env.emscripten_exit_with_live_runtime",
+              "env.emscripten_get_now",
+              "env._emscripten_init_main_thread_js",
+              "env._emscripten_thread_mailbox_await",
+              "env._emscripten_receive_on_main_thread_js",
+              "env.emscripten_check_blocking_allowed",
+              "env.__pthread_create_js",
+              "env._emscripten_thread_cleanup",
+              "env.exit",
+              "env.emscripten_num_logical_cores",
+              "env.emscripten_get_heap_max",
+              "env._emscripten_notify_mailbox_postmessage",
+              "env.emscripten_resize_heap"
+            ],
+            "exact_generated_import_allowlist": true,
+            "generated_positive_progressive_and_interlaced_decode": true,
+            "malformed_annex_b_fails_closed": true,
+            "error_recognition": [
+              "crc-check",
+              "bitstream",
+              "buffer"
+            ],
+            "explode_on_recoverable_reference_error": false,
+            "returned_frame_corruption_rejected": true,
+            "open_gop_recovery_fixture": "build/wasm/fixtures/ffmpeg-h264-open-gop-recovery.h264",
+            "open_gop_recovery_fixture_sha256": "40aff65e2a3bba76427414344af5311e29fb9861566e768d367c9077534278d7",
+            "open_gop_recovery_start_access_unit": 22,
+            "open_gop_recovery_suffix_access_units": 26,
+            "open_gop_recovery_decoded_frames": 24,
+            "open_gop_recovery_non_idr_keyframe_flag": false,
+            "native_webcodecs_first": true,
+            "lazy_load_on_exact_native_support_false": true,
+            "deterministic_test_override": "__laserwebForceFFmpegH264Fallback",
+            "production_adapter": "internal/server/web/ffmpeg-h264-decoder.js",
+            "fixture_path": "build/wasm/fixtures/bluray-player-minimal.iso",
+            "fixture_h264_access_units": 24,
+            "fixture_presentation_order_verified": true,
+            "fixture_output_checksum": 194688,
+            "interlaced_fixture_path": "build/wasm/fixtures/bluray-player-interlaced.iso",
+            "interlaced_fixture_sha256": "7e6f72c6f4155276b8391ff90093fe3c50f28295a96dfc5a8bde1a0efd010d53",
+            "interlaced_fixture_h264_access_units": 30,
+            "interlaced_fixture_scan": "1080i-30000/1001-top-field-first-MBAFF",
+            "interlaced_fixture_presentation_order_verified": true,
+            "interlaced_fixture_output_checksum": 243360,
+            "embedded_module": "internal/server/web/ffmpeg-h264-decoder.mjs",
+            "embedded_module_size": 59264,
+            "embedded_module_sha256": "f2d0ddb8c3f61f706ce1e911e63e820014d4c5dbc166ae064e8cb42bc57371d0",
+            "embedded_wasm": "internal/server/web/ffmpeg-h264-decoder.wasm",
+            "embedded_wasm_size": 1457726,
+            "embedded_wasm_sha256": "63b933986ebb4e1515d4bc63300554d154179968fb2980d76cfb74b6aa78a40a",
+            "enabled_components": [
+              "h264_decoder"
+            ]
+          }
+        },
+        "video_decoder_fallback_target": {
+          "recipe": "build/wasm/build_ffmpeg_video_decoder.sh",
+          "recipe_sha256": "5bef7994cb2244cb74b0f5c489ed7a2e220a0e0359b2b2900c4ae03629f30699",
+          "license_expression": "LGPL-2.1-or-later",
+          "features": {
+            "standalone_wasm": true,
+            "libavcodec": true,
+            "libavutil": true,
+            "video_decoders": [
+              "h264",
+              "hevc",
+              "vc1",
+              "mpeg2video",
+              "mpeg1video"
+            ],
+            "avformat": false,
+            "swscale": false,
+            "audio": false,
+            "disc_decryption": false,
+            "gpl": false,
+            "version3": false,
+            "nonfree": false,
+            "network": false,
+            "protocols": false,
+            "devices": false,
+            "filters": false,
+            "encoders": false,
+            "muxers": false,
+            "programs": false,
+            "docs": false,
+            "pthread_build": true,
+            "decoder_threads": 4,
+            "pthread_pool_size": 4,
+            "decoder_thread_types": ["frame", "slice"],
+            "simd128": true,
+            "optimization_level": "O3",
+            "emscripten_filesystem": false,
+            "filesystem_shaped_imports": false,
+            "complete_access_units": true,
+            "presentation_order_output": true,
+            "output_formats": ["bounded-I420-yuv420p-8-bit", "bounded-I420P10-yuv420p10le-10-bit"],
+            "maximum_access_unit_bytes": 4194304,
+            "initial_memory_bytes": 536870912,
+            "maximum_memory_bytes": 536870912,
+            "stack_bytes": 1048576,
+            "total_import_count": 17,
+            "exact_generated_import_allowlist": true,
+            "generated_positive_h264_decode": true,
+            "generated_positive_hevc_main10_decode": true,
+            "production_adapter": "internal/server/web/ffmpeg-video-decoder.js",
+            "native_webcodecs_first_for_h264_and_hevc": true,
+            "forced_software_for_vc1_mpeg2video_mpeg1video": true,
+            "embedded_module": "internal/server/web/ffmpeg-video-decoder.mjs",
+            "embedded_module_size": 63259,
+            "embedded_module_sha256": "9ceb623431d4f14a43e7a4ab3129d1a04109628b7dc07b6e533c8a0b81551fae",
+            "embedded_wasm": "internal/server/web/ffmpeg-video-decoder.wasm",
+            "embedded_wasm_size": 2836187,
+            "embedded_wasm_sha256": "7fde4ffb05d54bd4b9d05933c1186e82cf064dd006e33b2df9aa5cef9c5eeacb",
+            "enabled_components": [
+              "h264_decoder",
+              "hevc_decoder",
+              "vc1_decoder",
+              "mpeg2video_decoder",
+              "mpeg1video_decoder"
+            ]
+          }
+        }
+      },
+      "security_advisory_location": "https://ffmpeg.org/security.html",
+      "last_reviewed": "2026-09-08"
+    }
+  ]
+}

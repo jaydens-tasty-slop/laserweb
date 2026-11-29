@@ -1,0 +1,15 @@
+/* Folder page only (ChromeOS extension / static localhost). */
+.empty-state .folder-choose { pointer-events: auto; }
+.folder-choose {
+  font: inherit;
+  font-size: 1rem;
+  padding: .6rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: .4rem;
+  background: rgba(255, 255, 255, .08);
+  color: #f4f6f6;
+  cursor: pointer;
+}
+.folder-choose:hover, .folder-choose:focus-visible { background: rgba(255, 255, 255, .18); }
+.folder-choose-compact { font-size: .85rem; padding: .3rem .7rem; margin-right: .6rem; }
+.empty-state .folder-status { min-height: 1.2em; font-size: .9rem; max-width: 40rem; }

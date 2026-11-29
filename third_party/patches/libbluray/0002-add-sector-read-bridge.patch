@@ -1,0 +1,123 @@
+From: LASERWEB maintainers
+Subject: [PATCH] add a synchronous sector-read bridge
+
+Rationale:
+The browser media worker exposes synchronous SectorDevice reads to libbluray.
+Keep the browser-specific import behind libbluray's existing read_blocks
+callback shape, and make a short or failed host read fail closed.
+
+Invariant:
+Each host call receives a nonnegative LBA, a positive block count, and a
+destination covering exactly block_count * 2,048 bytes. The destination is
+zero before the host call and is zero again unless the host returns exactly
+block_count. The adapter never retains the destination.
+
+Upstream issue / merge request:
+None. This is a product-specific WebAssembly host bridge.
+
+Author and license:
+LASERWEB maintainers; same LGPL-2.1-or-later terms as the added files.
+
+Tests:
+build/wasm/native_bluray_compile_check.sh
+build/wasm/container_build.sh bluray-repro
+
+Removal condition:
+Remove when the browser adapter lives entirely outside libbluray without
+weakening the exact-read and destination-sanitization boundary.
+---
+ src/libbluray/disc/laserweb_sector_bridge.c | 46 +++++++++++++++++++++++++++
+ src/libbluray/disc/laserweb_sector_bridge.h | 31 ++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+
+diff --git a/src/libbluray/disc/laserweb_sector_bridge.c b/src/libbluray/disc/laserweb_sector_bridge.c
+new file mode 100644
+index 0000000..f7a44eb
+--- /dev/null
++++ b/src/libbluray/disc/laserweb_sector_bridge.c
+@@ -0,0 +1,46 @@
++/*
++ * This file is part of libbluray
++ * Copyright (C) 2026 LASERWEB maintainers
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ */
++
++#include "laserweb_sector_bridge.h"
++
++#include <limits.h>
++#include <stdint.h>
++#include <string.h>
++
++/* Implemented by the embedding host. Return the number of complete blocks. */
++extern int laserweb_sector_read_blocks(void *destination, int lba, int block_count);
++
++int laserweb_bluray_read_blocks(void *handle, void *buffer, int lba, int num_blocks)
++{
++    size_t byte_count;
++    int result;
++
++    (void)handle;
++
++    if (!buffer || num_blocks <= 0 ||
++        (size_t)num_blocks > SIZE_MAX / LASERWEB_BLURAY_BLOCK_SIZE) {
++        return -1;
++    }
++
++    byte_count = (size_t)num_blocks * LASERWEB_BLURAY_BLOCK_SIZE;
++    memset(buffer, 0, byte_count);
++
++    if (lba < 0 || num_blocks - 1 > INT_MAX - lba) {
++        return -1;
++    }
++
++    result = laserweb_sector_read_blocks(buffer, lba, num_blocks);
++    if (result != num_blocks) {
++        memset(buffer, 0, byte_count);
++        return -1;
++    }
++
++    return result;
++}
+diff --git a/src/libbluray/disc/laserweb_sector_bridge.h b/src/libbluray/disc/laserweb_sector_bridge.h
+new file mode 100644
+index 0000000..546090b
+--- /dev/null
++++ b/src/libbluray/disc/laserweb_sector_bridge.h
+@@ -0,0 +1,31 @@
++/*
++ * This file is part of libbluray
++ * Copyright (C) 2026 LASERWEB maintainers
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ */
++
++#ifndef LASERWEB_SECTOR_BRIDGE_H_
++#define LASERWEB_SECTOR_BRIDGE_H_
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#define LASERWEB_BLURAY_BLOCK_SIZE 2048U
++
++/*
++ * libbluray read_blocks adapter backed by the embedding host's synchronous
++ * laserweb_sector_read_blocks() import. The host must return num_blocks only
++ * after filling exactly num_blocks complete 2,048-byte sectors.
++ */
++int laserweb_bluray_read_blocks(void *handle, void *buffer, int lba, int num_blocks);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* LASERWEB_SECTOR_BRIDGE_H_ */
+-- 
+2.47.3

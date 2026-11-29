@@ -1,0 +1,5 @@
+# Install as /etc/systemd/system/laserwebd@drive0.service.d/10-device.conf.
+# Replace sgN with the single generic node verified from LASERWEB_DRIVE_BY_ID.
+# This cgroup permission does not change the node's Unix owner/mode.
+[Service]
+DeviceAllow=/dev/sgN r

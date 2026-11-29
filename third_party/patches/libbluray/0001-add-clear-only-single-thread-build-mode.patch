@@ -1,0 +1,298 @@
+From: LASERWEB maintainers
+Subject: [PATCH] add clear-only single-thread build mode
+
+Rationale:
+The browser worker consumes unencrypted Blu-ray sectors through
+bd_open_stream(). It must not discover or load AACS, BD+, or a JVM, and it is
+invoked by exactly one worker thread. LASERWEB_LIBBLURAY_CLEAR_ONLY replaces
+the optional decryption and BD-J backends with explicit unavailable stubs. The
+stub still checks the ordinary UDF namespace for the standard AACS and BD+
+marker filenames so the application can refuse protected media before reading
+content; it never loads a decryptor or performs key/device authentication.
+LASERWEB_LIBBLURAY_SINGLE_THREAD replaces recursive mutexes with a worker-local
+no-op implementation. Normal upstream builds are unchanged.
+If a callback-backed UDF probe fails, the clear-only build also stops instead
+of falling through to an unrelated local-file lookup.
+
+Invariant:
+The WebAssembly archive contains no dynamic-loader, AACS/BD+ implementation,
+JNI, Java, or pthread dependency; marker detection performs file-existence
+checks only, and all libbluray state remains confined to one worker.
+
+Upstream issue / merge request:
+None. This is an intentionally narrow product build mode, not an upstream
+behavior change.
+
+Author and license:
+LASERWEB maintainers; same LGPL-2.1-or-later terms as the modified files.
+
+Tests:
+build/wasm/native_bluray_compile_check.sh
+build/wasm/container_build.sh bluray-repro
+
+Removal condition:
+Remove when upstream offers equivalent compile-time clear-only, no-BD-J, and
+single-thread modes usable by a direct Emscripten build.
+---
+ src/libbluray/bdj/bdj.c   | 52 +++++++++++++++++++++++
+ src/libbluray/disc/dec.c  | 103 +++++++++++++++++++++++++++++++++++++++++++++
+ src/libbluray/disc/disc.c |  6 ++++++
+ src/util/mutex.c          | 33 ++++++++++++++--
+ 4 files changed, 192 insertions(+), 2 deletions(-)
+
+diff --git a/src/libbluray/bdj/bdj.c b/src/libbluray/bdj/bdj.c
+index 7042921..00c0e43 100644
+--- a/src/libbluray/bdj/bdj.c
++++ b/src/libbluray/bdj/bdj.c
+@@ -22,6 +22,56 @@
+ #include "config.h"
+ #endif
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++
++#include "bdj.h"
++
++#include <stddef.h>
++#include <stdlib.h>
++
++BDJAVA *bdj_open(const char *path, struct bluray *bd,
++                 const char *bdj_disc_id, BDJ_CONFIG *storage)
++{
++    (void)path;
++    (void)bd;
++    (void)bdj_disc_id;
++    (void)storage;
++    return NULL;
++}
++
++void bdj_close(BDJAVA *bdjava)
++{
++    (void)bdjava;
++}
++
++int bdj_process_event(BDJAVA *bdjava, unsigned ev, unsigned param)
++{
++    (void)bdjava;
++    (void)ev;
++    (void)param;
++    return -1;
++}
++
++int bdj_jvm_available(BDJ_CONFIG *storage)
++{
++    (void)storage;
++    return BDJ_CHECK_NO_JVM;
++}
++
++void bdj_config_cleanup(BDJ_CONFIG *storage)
++{
++    if (storage) {
++        free(storage->persistent_root);
++        free(storage->cache_root);
++        free(storage->java_home);
++        free(storage->classpath[0]);
++        free(storage->classpath[1]);
++        *storage = (BDJ_CONFIG){0};
++    }
++}
++
++#else
++
+ #include "bdj.h"
+ 
+ #include "native/register_native.h"
+@@ -1212,3 +1262,5 @@ int bdj_process_event(BDJAVA *bdjava, unsigned ev, unsigned param)
+ 
+     return result;
+ }
++
++#endif /* LASERWEB_LIBBLURAY_CLEAR_ONLY */
+diff --git a/src/libbluray/disc/dec.c b/src/libbluray/disc/dec.c
+index f02e8b1..30a7461 100644
+--- a/src/libbluray/disc/dec.c
++++ b/src/libbluray/disc/dec.c
+@@ -21,6 +21,107 @@
+ #include "config.h"
+ #endif
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++
++#include "dec.h"
++#include "enc_info.h"
++#include "file/file.h"
++#include "util/macro.h"
++#include "util/strutl.h"
++
++#include <stddef.h>
++#include <string.h>
++
++/* Detect only the on-disc marker files. Never load or invoke a decryptor. */
++static int laserweb_protection_marker_present(struct dec_dev *dev,
++                                              const char *directory,
++                                              const char *filename)
++{
++    BD_FILE_H *file;
++    char *path;
++
++    if (!dev || !dev->pf_file_open_bdrom) {
++        return 0;
++    }
++    path = str_printf("%s" DIR_SEP "%s", directory, filename);
++    if (!path) {
++        return 0;
++    }
++    file = dev->pf_file_open_bdrom(dev->file_open_bdrom_handle, path);
++    X_FREE(path);
++    if (!file) {
++        return 0;
++    }
++    file_close(file);
++    return 1;
++}
++
++BD_DEC *bdpriv_dec_init(struct dec_dev *dev, BD_ENC_INFO *enc_info,
++                        const char *keyfile_path,
++                        void *regs, void *psr_read, void *psr_write)
++{
++    (void)keyfile_path;
++    (void)regs;
++    (void)psr_read;
++    (void)psr_write;
++    memset(enc_info, 0, sizeof(*enc_info));
++    enc_info->aacs_detected = laserweb_protection_marker_present(
++        dev, "AACS", "Unit_Key_RO.inf");
++    if (enc_info->aacs_detected) {
++        enc_info->bdplus_detected = laserweb_protection_marker_present(
++            dev, "BDSVM", "00000.svm");
++    }
++    return NULL;
++}
++
++void bdpriv_dec_close(BD_DEC **dec)
++{
++    if (dec) {
++        *dec = NULL;
++    }
++}
++
++const uint8_t *bdpriv_dec_data(BD_DEC *dec, int type)
++{
++    (void)dec;
++    (void)type;
++    return NULL;
++}
++
++const uint8_t *bdpriv_dec_disc_id(BD_DEC *dec)
++{
++    (void)dec;
++    return NULL;
++}
++
++void bdpriv_dec_start(BD_DEC *dec, uint32_t num_titles)
++{
++    (void)dec;
++    (void)num_titles;
++}
++
++void bdpriv_dec_title(BD_DEC *dec, uint32_t title)
++{
++    (void)dec;
++    (void)title;
++}
++
++void bdpriv_dec_application(BD_DEC *dec, uint32_t data)
++{
++    (void)dec;
++    (void)data;
++}
++
++struct bd_file_s *bdpriv_dec_open_stream(BD_DEC *dec, struct bd_file_s *fp,
++                                         uint32_t clip_id)
++{
++    (void)dec;
++    (void)clip_id;
++    return fp;
++}
++
++#else
++
+ #include "dec.h"
+ 
+ #include "enc_info.h"
+@@ -391,3 +492,5 @@ void bdpriv_dec_application(BD_DEC *dec, uint32_t data)
+         bdpriv_bdplus_event(dec->bdplus, 0x210, data, 0);
+     }
+ }
++
++#endif /* LASERWEB_LIBBLURAY_CLEAR_ONLY */
+diff --git a/src/util/mutex.c b/src/util/mutex.c
+index ef97724..e18574d 100644
+--- a/src/util/mutex.c
++++ b/src/util/mutex.c
+@@ -26,7 +26,9 @@
+ #include "logging.h"
+ #include "macro.h"
+ 
+-#if defined(_WIN32)
++#if defined(LASERWEB_LIBBLURAY_SINGLE_THREAD)
++/* No platform mutex header is needed in the one-worker build. */
++#elif defined(_WIN32)
+ #   include <windows.h>
+ #elif defined(HAVE_PTHREAD_H)
+ #   include <pthread.h>
+@@ -34,8 +36,35 @@
+ #   error no mutex support found
+ #endif
+ 
++#if defined(LASERWEB_LIBBLURAY_SINGLE_THREAD)
++
++typedef unsigned char MUTEX_IMPL;
++
++static int _mutex_init(MUTEX_IMPL *p)
++{
++    *p = 0;
++    return 0;
++}
++
++static int _mutex_lock(MUTEX_IMPL *p)
++{
++    (void)p;
++    return 0;
++}
++
++static int _mutex_unlock(MUTEX_IMPL *p)
++{
++    (void)p;
++    return 0;
++}
++
++static int _mutex_destroy(MUTEX_IMPL *p)
++{
++    (void)p;
++    return 0;
++}
+ 
+-#if defined(_WIN32)
++#elif defined(_WIN32)
+ 
+ typedef struct {
+     CRITICAL_SECTION cs;
+diff --git a/src/libbluray/disc/disc.c b/src/libbluray/disc/disc.c
+index 9ce36b7..f27ca86 100644
+--- a/src/libbluray/disc/disc.c
++++ b/src/libbluray/disc/disc.c
+@@ -331,6 +331,12 @@
+         void *udf = bdpriv_udf_image_open(device_path, p_fs ? p_fs->fs_handle : NULL, p_fs ? p_fs->read_blocks : NULL);
+         if (!udf) {
+             BD_DEBUG(DBG_FILE | DBG_CRIT, "failed opening UDF image %s\n", device_path);
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++            if (p_fs && p_fs->read_blocks) {
++                disc_close(&p);
++                return NULL;
++            }
++#endif
+         } else {
+             p->fs_handle          = udf;
+             p->pf_fs_close        = bdpriv_udf_image_close;
+-- 
+2.50.1

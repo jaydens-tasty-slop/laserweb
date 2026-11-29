@@ -1,0 +1,9 @@
+{
+  "format": "laserweb.filter.v1",
+  "label": "EXP-FILTER-01 synthetic pulses",
+  "title": 1,
+  "events": [
+    { "start": "00:00:02.000", "end": "00:00:04.000", "action": "mute", "category": "test", "note": "pulses at 2 s and 3 s" },
+    { "start": "00:00:06.000", "end": "00:00:08.000", "action": "skip", "category": "test", "note": "flashes at 6 s and 7 s" }
+  ]
+}

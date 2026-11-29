@@ -1,0 +1,49 @@
+[Unit]
+Description=LASERWEB home-only daemon (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=laserwebd
+Group=laserwebd
+SupplementaryGroups=
+EnvironmentFile=/etc/laserweb/%i.env
+ExecStart=/usr/local/bin/laserwebd \
+  -listen=${LASERWEB_LISTEN} \
+  -origin=${LASERWEB_ORIGIN} \
+  -tls-cert=${LASERWEB_TLS_CERT} \
+  -tls-key=${LASERWEB_TLS_KEY} \
+  -max-data-in=${LASERWEB_MAX_DATA_IN} \
+  -drive-by-id=${LASERWEB_DRIVE_BY_ID} \
+  -drive-vendor=${LASERWEB_DRIVE_VENDOR} \
+  -drive-model=${LASERWEB_DRIVE_MODEL} \
+  -drive-revision=${LASERWEB_DRIVE_REVISION} \
+  -drive-sysfs=${LASERWEB_DRIVE_SYSFS}
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=10s
+UMask=0077
+LimitCORE=0
+MemorySwapMax=0
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+PrivateTmp=yes
+InaccessiblePaths=/tmp /var/tmp
+PrivateDevices=no
+ProtectSystem=strict
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+DevicePolicy=closed

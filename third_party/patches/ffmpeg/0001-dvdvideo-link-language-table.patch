@@ -1,0 +1,36 @@
+From: LASERWEB maintainers <noreply@laserweb.invalid>
+Subject: [PATCH] avformat/dvdvideo: link the language conversion table
+
+dvdvideodec.c calls ff_convert_lang_to().  Full FFmpeg builds normally pull
+avlanguage.o in through another format, but a minimal dvdvideo-only build does
+not.  Declare the direct object dependency so --disable-everything builds link.
+
+Affected invariant: enabling CONFIG_DVDVIDEO_DEMUXER by itself must bring every
+direct libavformat object dependency into the static archive.
+Upstream disposition: not yet submitted; tracker:
+https://trac.ffmpeg.org/
+Author: LASERWEB maintainers
+License: LGPL-2.1-or-later, matching the patched upstream Makefile
+Tests: zero-fuzz reconstruction; exact component/import inventories; clear
+DVD-Video dvdnav-to-FFmpeg navigation/decode Worker test; two-build equality.
+Removal condition: remove when upstream's DVDVIDEO_DEMUXER object list includes
+avlanguage.o or dvdvideodec.c no longer calls ff_convert_lang_to().
+
+---
+ libavformat/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libavformat/Makefile b/libavformat/Makefile
+index 661b21f..58134c8 100644
+--- a/libavformat/Makefile
++++ b/libavformat/Makefile
+@@ -211,6 +211,6 @@ OBJS-$(CONFIG_DV_MUXER)                  += dvenc.o
+ OBJS-$(CONFIG_DVBSUB_DEMUXER)            += dvbsub.o rawdec.o
+ OBJS-$(CONFIG_DVBTXT_DEMUXER)            += dvbtxt.o rawdec.o
+-OBJS-$(CONFIG_DVDVIDEO_DEMUXER)          += dvdvideodec.o dvdclut.o
++OBJS-$(CONFIG_DVDVIDEO_DEMUXER)          += dvdvideodec.o dvdclut.o avlanguage.o
+ OBJS-$(CONFIG_DXA_DEMUXER)               += dxa.o
+ OBJS-$(CONFIG_EA_CDATA_DEMUXER)          += eacdata.o
+ OBJS-$(CONFIG_EA_DEMUXER)                += electronicarts.o
+-- 
+2.47.2

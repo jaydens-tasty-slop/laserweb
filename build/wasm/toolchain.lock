@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "Emscripten SDK container",
+  "version": "6.0.9",
+  "image": "docker.io/emscripten/emsdk",
+  "image_digest": "sha256:96617f27fe16421588241def73908fd348a7f9d260440ed0d00b36dcf7a063cc",
+  "platform_images": {
+    "linux/amd64": "sha256:3ba391c5b1554e06f9af0a69652ff20919dff14e771619339dba988bd62574b5",
+    "linux/arm64": "sha256:41039722671531506a7d081828721e9ccde93125d91f88351e0fe4301606c7d4"
+  },
+  "emsdk_recipe_commit": "5eb0bde7585670252e8ba05e9d361627bffd08b5",
+  "emscripten_releases_revision": "f04ea239d533260dd1db760dd2d668d5f9a88d6b",
+  "metadata_source": "https://hub.docker.com/v2/repositories/emscripten/emsdk/tags/6.0.9",
+  "metadata_retrieved": "2026-09-05",
+  "network_during_build": false,
+  "archived_provenance": [
+    {
+      "path": "build/wasm/toolchain/dockerhub-tag-6.0.9.json",
+      "sha256": "104ff981b56f6358ef9fa9849fe91882ce64839d76408cda75fe22e64fe8662c"
+    },
+    {
+      "path": "build/wasm/toolchain/emsdk.Dockerfile",
+      "sha256": "d862fedc666b8a9b384d8970221bab24c22026097736609e8aa6769d77701c07"
+    },
+    {
+      "path": "build/wasm/toolchain/emsdk-entrypoint.sh",
+      "sha256": "4714048c075f7f33372b8cae4ca9feae5c9b2879731ecb6833025797a785c347"
+    },
+    {
+      "path": "build/wasm/toolchain/emsdk-LICENSE",
+      "sha256": "99d9a9616fbde3f5ee22a71d8645799a8522d48526130c5ba6dc27ad15ce01f1"
+    },
+    {
+      "path": "build/wasm/toolchain/emscripten-releases-tags.json",
+      "sha256": "f78d31a9cc50deeee9c9c61d467ad76749da5e4dc82d3b4a910bf6711312c457"
+    },
+    {
+      "path": "build/wasm/toolchain/toolchain.sbom.cdx.json",
+      "sha256": "427647c0dc792968163ebf3d3212b61b20317d40ba3189adeaf17c2a16aae570"
+    }
+  ],
+  "sbom_scope": "provenance-minimum",
+  "release_complete_sbom": false
+}

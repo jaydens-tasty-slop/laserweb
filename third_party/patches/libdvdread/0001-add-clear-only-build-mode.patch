@@ -1,0 +1,107 @@
+From: LASERWEB maintainers
+Subject: [PATCH] Add a compile-time clear-disc-only input mode
+
+The browser build cannot load native shared libraries and intentionally does
+not ship decryption code.  Make that boundary explicit: when
+LASERWEB_DVDREAD_CLEAR_ONLY is defined, omit every libdvdcss declaration,
+wrapper, loader call, and loader string, and select libdvdread's built-in
+seek/read callbacks directly.
+
+Keep the default upstream behavior unchanged for builds without the macro.
+Reject contradictory builds that also enable a compile-time libdvdcss API.
+
+Affected invariant: clear-disc-only WASM must neither link nor dynamically
+load a CSS implementation; pristine upstream source remains untouched.
+Upstream disposition: not submitted because this is a LASERWEB-specific build
+policy; upstream issue tracker: https://code.videolan.org/videolan/libdvdread/-/issues
+Author: LASERWEB maintainers
+License: GPL-2.0-or-later, matching the patched upstream file
+Tests: zero-fuzz reconstruction; native and Emscripten archive compilation;
+forbidden-symbol/string scans; final-WASM import scan; two-build equality.
+Removal condition: remove when upstream provides an equivalent clear-only
+compile mode, or when LASERWEB no longer builds libdvdread.
+---
+ src/dvd_input.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/src/dvd_input.c b/src/dvd_input.c
+--- a/src/dvd_input.c
++++ b/src/dvd_input.c
+@@ -46,7 +46,12 @@
+ #include "dvd_input.h"
+ #include "logger.h"
+ 
++#if defined(LASERWEB_DVDREAD_CLEAR_ONLY) && \
++    (defined(HAVE_DVDCSS_DVDCSS_H) || defined(HAVE_DVDCSS_DVDCPXM_H))
++# error "LASERWEB_DVDREAD_CLEAR_ONLY cannot be combined with libdvdcss"
++#endif
+ 
++#ifndef LASERWEB_DVDREAD_CLEAR_ONLY
+ #ifdef HAVE_DVDCSS_DVDCSS_H
+ /* linking to libdvdcss */
+ # include <dvdcss/dvdcss.h>
+@@ -90,12 +95,16 @@
+ 
+ #endif
+ 
++#endif /* LASERWEB_DVDREAD_CLEAR_ONLY */
++
+ /* The DVDinput handle, add stuff here for new input methods.
+  * NOTE: All members of this structure must be initialized in dvd_input_New
+  */
+ struct dvd_input_s {
++#ifndef LASERWEB_DVDREAD_CLEAR_ONLY
+   /* libdvdcss handle */
+   dvdcss_t dvdcss;
++#endif
+   /* */
+   void *priv;
+   dvd_logger_cb *logcb;
+@@ -130,7 +139,9 @@
+       dev->cpxm_ready = 0;
+ 
+       /* Initialize all inputs to safe defaults */
++#ifndef LASERWEB_DVDREAD_CLEAR_ONLY
+       dev->dvdcss = NULL;
++#endif
+       dev->stream_cb = NULL;
+       dev->fs = NULL;
+       dev->file = NULL;
+@@ -141,6 +152,7 @@
+ /**
+  * initialize and open a DVD (device or file or stream_cb)
+  */
++#ifndef LASERWEB_DVDREAD_CLEAR_ONLY
+ static dvd_input_t css_open(void *priv, dvd_logger_cb *logcb,
+                             const char *target,
+                             dvd_reader_stream_cb *stream_cb,
+@@ -241,6 +253,7 @@
+   return ret;
+ }
+ #endif /* CPXM */
++#endif /* LASERWEB_DVDREAD_CLEAR_ONLY */
+ 
+ /**
+  * initialize and open a DVD device or file.
+@@ -417,6 +430,11 @@
+  */
+ int dvdinput_setup(dvd_reader_t *priv, dvd_logger_cb *logcb, dvd_type_t dvda_flag)
+ {
++#ifdef LASERWEB_DVDREAD_CLEAR_ONLY
++  (void)dvda_flag;
++  dvdinput_setup_builtin(priv, logcb);
++  return 0;
++#else
+   void *dvdcss_library = NULL;
+ 
+ #ifdef HAVE_DVDCSS_DVDCPXM_H
+@@ -558,6 +576,7 @@
+     dvdinput_setup_builtin(priv, logcb);
+     return 0;
+   }
++#endif
+ }
+ 
+ /**
+-- 
+2.51.0

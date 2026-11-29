@@ -1,0 +1,3 @@
+0001-add-clear-only-build-mode.patch
+0002-skip-empty-stream2-probe.patch
+0003-clear-only-disable-fallback-tty-logger.patch

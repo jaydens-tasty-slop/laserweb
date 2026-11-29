@@ -1,0 +1,118 @@
+From: LASERWEB maintainers
+Subject: [PATCH] disable local playlist properties in clear-only mode
+
+Rationale:
+nav_get_title_list() consults libbluray's persistent "known playlist"
+properties after it successfully opens a title-bearing BDMV playlist
+directory. For a callback-backed disc, that path derives a file below the
+user's cache directory and probes it with local stat/open operations. The
+browser WebAssembly module has FILESYSTEM=0, so a valid physical disc with
+playlists aborts even though all disc access itself uses read_blocks.
+
+The property history is only a preference hint for playlist ordering. Make its
+two layers explicitly unavailable in the clear-only product build: reads
+return no history and writes fail. Title discovery then uses on-disc playlist
+properties deterministically and never requires host persistence. Normal
+upstream builds are unchanged.
+
+Invariant:
+LASERWEB_LIBBLURAY_CLEAR_ONLY cannot derive, read, create, update, or remove a
+local libbluray properties file. The callback-backed disc remains the only
+content source used by title enumeration.
+
+Upstream issue / merge request:
+None. This is an intentionally narrow product build mode, not an upstream
+behavior change.
+
+Author and license:
+LASERWEB maintainers; same LGPL-2.1-or-later terms as the modified files.
+
+Tests:
+build/wasm/native_bluray_compile_check.sh
+build/wasm/container_build.sh bluray-repro
+
+Removal condition:
+Remove when the browser build supplies an explicitly caller-owned persistent
+property backend that cannot fall through to local filesystem access.
+---
+ src/libbluray/disc/disc.c       | 21 +++++++++++++++++++++
+ src/libbluray/disc/properties.c | 23 +++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+
+diff --git a/src/libbluray/disc/disc.c b/src/libbluray/disc/disc.c
+index f3811eb..2bf277e 100644
+--- a/src/libbluray/disc/disc.c
++++ b/src/libbluray/disc/disc.c
+@@ -602,6 +602,25 @@ int disc_cache_bdrom_file(BD_DISC *p, const char *rel_path, const char *cache_pa
+  * persistent properties storage
+  */
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++
++int disc_property_put(BD_DISC *p, const char *property, const char *val)
++{
++    (void)p;
++    (void)property;
++    (void)val;
++    return -1;
++}
++
++char *disc_property_get(BD_DISC *p, const char *property)
++{
++    (void)p;
++    (void)property;
++    return NULL;
++}
++
++#else
++
+ static char *_properties_file(BD_DISC *p)
+ {
+     const uint8_t *disc_id = NULL;
+@@ -680,6 +699,8 @@ char *disc_property_get(BD_DISC *p, const char *property)
+     return result;
+ }
+ 
++#endif /* LASERWEB_LIBBLURAY_CLEAR_ONLY */
++
+ /*
+  * streams
+  */
+diff --git a/src/libbluray/disc/properties.c b/src/libbluray/disc/properties.c
+index 495c38c..e0f1f64 100644
+--- a/src/libbluray/disc/properties.c
++++ b/src/libbluray/disc/properties.c
+@@ -23,6 +23,27 @@
+ 
+ #include "properties.h"
+ 
++#if defined(LASERWEB_LIBBLURAY_CLEAR_ONLY)
++
++#include <stddef.h>
++
++int bdpriv_properties_put(const char *file, const char *property, const char *val)
++{
++    (void)file;
++    (void)property;
++    (void)val;
++    return -1;
++}
++
++char *bdpriv_properties_get(const char *file, const char *property)
++{
++    (void)file;
++    (void)property;
++    return NULL;
++}
++
++#else
++
+ #include "file/file.h"
+ #include "util/logging.h"
+ #include "util/macro.h"
+@@ -232,3 +253,5 @@ int bdpriv_properties_put(const char *file, const char *property, const char *va
+     X_FREE(key);
+     return result;
+ }
++
++#endif /* LASERWEB_LIBBLURAY_CLEAR_ONLY */

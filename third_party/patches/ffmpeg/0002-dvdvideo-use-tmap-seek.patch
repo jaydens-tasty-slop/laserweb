@@ -1,0 +1,42 @@
+From: LASERWEB maintainers <noreply@laserweb.invalid>
+Subject: [PATCH] avformat/dvdvideo: use libdvdnav's time-map seek API
+
+FFmpeg's DVD demuxer still uses dvdnav_time_search(), which interpolates a
+time within whole cells and is documented as inherently unreliable.  The
+libdvdnav 7.0.1 source linked by LASERWEB exposes
+dvdnav_jump_to_sector_by_time(), which uses the DVD time map and VOBU address
+map and falls back to bounded cell interpolation when a time map is bad.
+
+Affected invariant: a dvdvideo time seek must use the most accurate released
+libdvdnav API available in the locked dependency closure.
+Upstream disposition: not yet submitted; FFmpeg's existing source comment
+already names this replacement once it is available in a released libdvdnav.
+Author: LASERWEB maintainers
+License: LGPL-2.1-or-later, matching the patched upstream source file
+Tests: zero-fuzz reconstruction; source assertion naming the new API; clear
+DVD fixture seek/decode; repeated long-title seek and discontinuity tests.
+Removal condition: remove when upstream dvdvideodec.c uses
+dvdnav_jump_to_sector_by_time() or a more accurate released API.
+
+---
+ libavformat/dvdvideodec.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/libavformat/dvdvideodec.c b/libavformat/dvdvideodec.c
+index 273a98e..fae1e77 100644
+--- a/libavformat/dvdvideodec.c
++++ b/libavformat/dvdvideodec.c
+@@ -1774,9 +1774,8 @@ static int dvdvideo_read_seek(AVFormatContext *s, int stream_index, int64_t time
+         }
+     }
+ 
+-    /* XXX(PATCHWELCOME): use dvdnav_jump_to_sector_by_time(c->play_state.dvdnav, timestamp, 0)
+-     * when it is available in a released version of libdvdnav; it is more accurate */
+-    if (dvdnav_time_search(c->play_state.dvdnav, timestamp) != DVDNAV_STATUS_OK) {
++    /* Use libdvdnav's time-map/VOBU seek instead of whole-cell interpolation. */
++    if (dvdnav_jump_to_sector_by_time(c->play_state.dvdnav, timestamp, 0) != DVDNAV_STATUS_OK) {
+         seek_failed = 1;
+     }
+ 
+-- 
+2.47.2
