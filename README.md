@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="laserweb.png" alt="LASERWEB logo" width="320">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="laserweb-white.png">
+    <img src="laserweb.png" alt="LASERWEB logo" width="320">
+  </picture>
 </p>
 
 # LASERWEB - Play unancrypted 4K UHD, Blu-Ray, and DVD in your browser
