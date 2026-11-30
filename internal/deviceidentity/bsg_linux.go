@@ -11,9 +11,29 @@ import (
 	"syscall"
 )
 
-// Physical reports whether a physical drive is configured by either path.
+// Physical reports whether a physical drive is configured by any path.
 func (c ConfiguredDrive) Physical() bool {
-	return c.ByIDPath != "" || c.BSGPath != ""
+	return c.ByIDPath != "" || c.BSGPath != "" || c.SGPath != ""
+}
+
+// directNode names a SCSI pass-through node that is bound to its device
+// through one sysfs class directory, with no sr block sibling required.
+type directNode struct {
+	class  string // sysfs class directory and device child directory
+	devDir string // directory under /dev that holds the node
+	name   string
+}
+
+func (c ConfiguredDrive) direct() (directNode, bool) {
+	switch {
+	case c.BSGPath != "":
+		name, ok := exactBSGPath(c.BSGPath)
+		return directNode{class: "bsg", devDir: "bsg", name: name}, ok
+	case c.SGPath != "":
+		name, ok := exactDevicePath(c.SGPath, "sg")
+		return directNode{class: "scsi_generic", devDir: "", name: name}, ok
+	}
+	return directNode{}, false
 }
 
 func exactBSGPath(path string) (string, bool) {
@@ -34,33 +54,38 @@ func exactBSGPath(path string) (string, bool) {
 	return name, true
 }
 
-// resolveBSG binds /dev/bsg/<name> to its SCSI device through
-// /sys/class/bsg/<name>, requires peripheral device type 5 (optical), and
-// applies the vendor/model/revision/sysfs constraints. No block sibling is
-// required: the kernels this exists for have no sr driver.
-func (r *Resolver) resolveBSG(config ConfiguredDrive) (Identity, error) {
+// resolveDirect binds /dev/bsg/<name> (through /sys/class/bsg/<name>) or
+// /dev/sgN (through /sys/class/scsi_generic/sgN) to its SCSI device, requires
+// peripheral device type 5 (optical), and applies the vendor/model/revision/
+// sysfs constraints. No block sibling is required: the kernels this exists for
+// have no sr driver (ChromeOS's Linux container; Android).
+func (r *Resolver) resolveDirect(config ConfiguredDrive) (Identity, error) {
 	if r == nil {
 		return Identity{}, ErrRoots
 	}
 	if err := ValidateConfigured(config); err != nil {
 		return Identity{}, err
 	}
-	name, _ := exactBSGPath(config.BSGPath)
+	direct, ok := config.direct()
+	if !ok {
+		return Identity{}, ErrConfiguredPath
+	}
+	name, class := direct.name, direct.class
 	devicesRoot := filepath.Join(r.sysRoot, "devices")
 	if err := requireDirectory(devicesRoot); err != nil {
 		return Identity{}, fmt.Errorf("%w: devices root: %v", ErrSysfs, err)
 	}
-	classPath := filepath.Join(r.sysRoot, "class", "bsg", name)
+	classPath := filepath.Join(r.sysRoot, "class", class, name)
 	classTarget, err := resolveRequiredLink(classPath, devicesRoot)
 	if err != nil {
-		return Identity{}, fmt.Errorf("%w: bsg class entry: %v", ErrSysfs, err)
+		return Identity{}, fmt.Errorf("%w: %s class entry: %v", ErrSysfs, class, err)
 	}
 	deviceTarget, err := resolveRequiredLink(filepath.Join(classPath, "device"), devicesRoot)
 	if err != nil {
-		return Identity{}, fmt.Errorf("%w: bsg device link: %v", ErrSysfs, err)
+		return Identity{}, fmt.Errorf("%w: %s device link: %v", ErrSysfs, class, err)
 	}
-	if classTarget != filepath.Join(deviceTarget, "bsg", name) {
-		return Identity{}, fmt.Errorf("%w: bsg class entry is not a child of its device", ErrSysfs)
+	if classTarget != filepath.Join(deviceTarget, class, name) {
+		return Identity{}, fmt.Errorf("%w: %s class entry is not a child of its device", ErrSysfs, class)
 	}
 	typeValue, err := readAttribute(filepath.Join(deviceTarget, "type"))
 	if err != nil {
@@ -71,9 +96,9 @@ func (r *Resolver) resolveBSG(config ConfiguredDrive) (Identity, error) {
 	}
 	bsgDev, err := readDeviceNumber(filepath.Join(classTarget, "dev"))
 	if err != nil {
-		return Identity{}, fmt.Errorf("%w: bsg dev: %v", ErrDeviceNumber, err)
+		return Identity{}, fmt.Errorf("%w: %s dev: %v", ErrDeviceNumber, class, err)
 	}
-	node := filepath.Join(r.devRoot, "bsg", name)
+	node := filepath.Join(r.devRoot, direct.devDir, name)
 	if err := checkNodeDevice(node, bsgDev, true, r.allowRegularTestNodes); err != nil {
 		return Identity{}, err
 	}
@@ -102,10 +127,11 @@ func (r *Resolver) resolveBSG(config ConfiguredDrive) (Identity, error) {
 	}, nil
 }
 
-// openBSG mirrors OpenConfigured for a bsg node: resolve, open read-only
-// without following a final symlink, verify the descriptor, re-resolve.
-func (r *Resolver) openBSG(config ConfiguredDrive) (*os.File, Identity, error) {
-	before, err := r.resolveBSG(config)
+// openDirect mirrors OpenConfigured for a bsg or bare sg node: resolve, open
+// read-only without following a final symlink, verify the descriptor,
+// re-resolve.
+func (r *Resolver) openDirect(config ConfiguredDrive) (*os.File, Identity, error) {
+	before, err := r.resolveDirect(config)
 	if err != nil {
 		return nil, Identity{}, err
 	}
@@ -118,21 +144,21 @@ func (r *Resolver) openBSG(config ConfiguredDrive) (*os.File, Identity, error) {
 		if file != nil {
 			_ = file.Close()
 		}
-		return nil, Identity{}, fmt.Errorf("open configured bsg node: %w", err)
+		return nil, Identity{}, fmt.Errorf("open configured pass-through node: %w", err)
 	}
 	if file == nil {
 		return nil, Identity{}, fmt.Errorf("%w: opener returned no descriptor", ErrOpenedMismatch)
 	}
 	fail := func(primary error) (*os.File, Identity, error) {
 		if closeErr := file.Close(); closeErr != nil {
-			primary = errors.Join(primary, fmt.Errorf("close configured bsg node: %w", closeErr))
+			primary = errors.Join(primary, fmt.Errorf("close configured pass-through node: %w", closeErr))
 		}
 		return nil, Identity{}, primary
 	}
 	if err := before.VerifyOpened(file); err != nil {
 		return fail(err)
 	}
-	after, err := r.resolveBSG(config)
+	after, err := r.resolveDirect(config)
 	if err != nil {
 		return fail(fmt.Errorf("re-resolve configured drive: %w", err))
 	}

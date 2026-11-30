@@ -113,7 +113,10 @@ type ConfiguredDrive struct {
 	// BSGPath, used instead of ByIDPath, names an exact /dev/bsg/H:C:T:L node
 	// for kernels that expose the drive with neither sr nor sg (ChromeOS's
 	// Linux container). See OpenConfigured.
-	BSGPath   string
+	BSGPath string
+	// SGPath, used instead of ByIDPath, names an exact /dev/sgN node for
+	// kernels that have the sg driver but no sr driver (Android).
+	SGPath    string
 	Vendor    string
 	Model     string
 	Revision  string
@@ -124,11 +127,17 @@ type ConfiguredDrive struct {
 // touching /dev or /sys. OpenConfigured repeats this validation before it
 // resolves or opens anything.
 func ValidateConfigured(config ConfiguredDrive) error {
-	if config.BSGPath != "" {
-		if config.ByIDPath != "" {
-			return fmt.Errorf("%w: by-id and bsg paths are mutually exclusive", ErrConfiguredPath)
+	if config.BSGPath != "" || config.SGPath != "" {
+		set := 0
+		for _, path := range []string{config.ByIDPath, config.BSGPath, config.SGPath} {
+			if path != "" {
+				set++
+			}
 		}
-		if _, ok := exactBSGPath(config.BSGPath); !ok {
+		if set != 1 {
+			return fmt.Errorf("%w: by-id, bsg and sg paths are mutually exclusive", ErrConfiguredPath)
+		}
+		if _, ok := config.direct(); !ok {
 			return ErrConfiguredPath
 		}
 		return validateConstraints(config)
@@ -228,8 +237,8 @@ func (r *Resolver) Resolve(path string) (Identity, error) {
 // returns no descriptor unless the complete before/after identity is equal.
 // The caller owns the returned file.
 func (r *Resolver) OpenConfigured(config ConfiguredDrive) (*os.File, Identity, error) {
-	if config.BSGPath != "" {
-		return r.openBSG(config)
+	if config.BSGPath != "" || config.SGPath != "" {
+		return r.openDirect(config)
 	}
 	before, err := r.resolveConfigured(config)
 	if err != nil {

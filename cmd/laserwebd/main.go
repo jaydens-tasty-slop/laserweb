@@ -84,6 +84,7 @@ func parseConfig(arguments []string) (config, error) {
 	flags.Uint64Var(&cfg.physicalReadBytes, "physical-read-bytes", 0, "physical mode: split logical READs into this many bytes per drive command (0 disables)")
 	flags.StringVar(&cfg.drive.ByIDPath, "drive-by-id", "", "physical mode: exact /dev/disk/by-id name")
 	flags.StringVar(&cfg.drive.BSGPath, "drive-bsg", "", "physical mode: exact /dev/bsg/H:C:T:L node, for kernels without sr/sg (ChromeOS Linux)")
+	flags.StringVar(&cfg.drive.SGPath, "drive-sg", "", "physical mode: exact /dev/sgN node, for kernels with sg but no sr (Android)")
 	flags.StringVar(&cfg.drive.Vendor, "drive-vendor", "", "physical mode: optional exact sysfs vendor")
 	flags.StringVar(&cfg.drive.Model, "drive-model", "", "physical mode: optional exact sysfs model")
 	flags.StringVar(&cfg.drive.Revision, "drive-revision", "", "physical mode: optional exact sysfs revision")
@@ -100,7 +101,7 @@ func parseConfig(arguments []string) (config, error) {
 	devMediaFlag := false
 	flags.Visit(func(candidate *flag.Flag) {
 		switch candidate.Name {
-		case "max-data-in", "physical-read-bytes", "drive-by-id", "drive-bsg", "drive-vendor", "drive-model", "drive-revision", "drive-sysfs":
+		case "max-data-in", "physical-read-bytes", "drive-by-id", "drive-bsg", "drive-sg", "drive-vendor", "drive-model", "drive-revision", "drive-sysfs":
 			physicalFlag = true
 		case "dev-image":
 			devImageFlag = true
@@ -114,7 +115,7 @@ func parseConfig(arguments []string) (config, error) {
 		return config{}, errors.New("-trusted-home-auto-pair and -pair-code are mutually exclusive")
 	}
 	if !cfg.drive.Physical() && physicalFlag {
-		return config{}, errors.New("physical-drive flags require a nonempty -drive-by-id or -drive-bsg")
+		return config{}, errors.New("physical-drive flags require a nonempty -drive-by-id, -drive-bsg or -drive-sg")
 	}
 	if devImageFlag && cfg.devImage == "" {
 		return config{}, errors.New("-dev-image requires a nonempty path")
