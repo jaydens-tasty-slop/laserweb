@@ -3924,6 +3924,18 @@ document.addEventListener("focusin", event => {
   if (state.keyboardFocusInChrome) showPlayerControls();
 });
 document.addEventListener("fullscreenchange", handleFullscreenChange);
+
+// The Android app opens the player in a Chrome Custom Tab, which cannot hide
+// Chrome's toolbar, so it asks for ?immersive=1: the first tap anywhere puts
+// the whole page in fullscreen (a user gesture is required), hiding the
+// toolbar and the system bars. Back leaves fullscreen; the next tap returns.
+if (new URLSearchParams(location.search ?? "").get("immersive") === "1" &&
+    document.fullscreenEnabled !== false && typeof document.documentElement.requestFullscreen === "function") {
+  document.addEventListener("pointerdown", event => {
+    if (document.fullscreenElement || event.target?.closest?.("#fullscreen")) return;
+    document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+  }, { capture: true });
+}
 addEventListener("resize", fitVideoCanvas);
 cancelButton.addEventListener("click", () => {
   state.proofSucceeded = false;

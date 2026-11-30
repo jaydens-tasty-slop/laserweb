@@ -311,7 +311,9 @@ public final class MainActivity extends Activity {
             loadWebView();
             return;
         }
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(ORIGIN + "/"));
+        // ?immersive=1: the page goes fullscreen on the first tap, hiding the
+        // Custom Tab toolbar that Chrome otherwise always shows.
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(ORIGIN + "/?immersive=1"));
         Bundle session = new Bundle();
         session.putBinder("android.support.customtabs.extra.SESSION", null);
         intent.putExtras(session);
