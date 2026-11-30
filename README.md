@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# LASERWEB - Play unancrypted 4K UHD, Blu-Ray, and DVD in your browser
+# LASERWEB - Play unancrypted 4K UHD, Blu-Ray, and DVD in your browser or Android or ChromeOS
 
 This is a little proof of concept showing that you can in fact play optical media
 from a web browser. There is no re-encoding here, the device with the disc drive
@@ -33,7 +33,8 @@ On:
 - On Linux, Windows 10, ChromeOS, MacOS
 - On a 9 year old Galaxy Tab S3 running Android
 - iPhone 12 on iOS 27
-- Moto G 2021 running latest LineageOS
+- Moto G 2021 running latest LineageOS via browser/rpi
+- Same moto G but running the native APK
 
 > **COGNITOHAZARD WARNING:** The rest of this README was written by a robot. Beware!
 
