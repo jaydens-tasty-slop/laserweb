@@ -553,6 +553,16 @@ func openUSBFSDrive(socket string, maxDataIn uint32) (*usbfs.Device, server.Devi
 		_ = device.Close()
 		return nil, server.DeviceInfo{}, fmt.Errorf("USB device is not an optical drive (PDT %d)", deviceType)
 	}
+	// A drive just attached reports one-time UNIT ATTENTION conditions and
+	// spins up; clear them before the browser's first session can see them.
+	attentions, err := device.SettleAfterAttach(20 * time.Second)
+	if err != nil {
+		_ = device.Close()
+		return nil, server.DeviceInfo{}, fmt.Errorf("settle USB drive: %w", err)
+	}
+	if attentions > 0 {
+		fmt.Fprintf(os.Stderr, "USB drive reported %d unit attention condition(s) after attach; cleared before serving\n", attentions)
+	}
 	if vendor == "" {
 		vendor = "CONFIGURED"
 	}

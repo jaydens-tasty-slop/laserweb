@@ -7,6 +7,7 @@ import (
 	"encoding/binary"
 	"syscall"
 	"testing"
+	"time"
 	"unsafe"
 
 	"laserweb/internal/scsi"
@@ -237,6 +238,36 @@ func TestCheckConditionFetchesSense(t *testing.T) {
 	}
 	if !bytes.Equal(port.sent[1][15:21], []byte{0x03, 0, 0, 0, scsi.MaxSenseData, 0}) {
 		t.Fatalf("REQUEST SENSE CBW = % x", port.sent[1])
+	}
+	port.done()
+}
+
+func TestSettleAfterAttachClearsAttentionsAndWaitsForReady(t *testing.T) {
+	becomingReadyPoll = time.Millisecond
+	device, port := scripted(t,
+		out(), in(csw(1, 0, 1)), out(), in(fixedSense(0x06, 0x29, 0x00)), in(csw(2, scsi.MaxSenseData-18, 0)),
+		out(), in(csw(3, 0, 1)), out(), in(fixedSense(0x06, 0x28, 0x00)), in(csw(4, scsi.MaxSenseData-18, 0)),
+		out(), in(csw(5, 0, 1)), out(), in(fixedSense(0x02, 0x04, 0x01)), in(csw(6, scsi.MaxSenseData-18, 0)),
+		out(), in(csw(7, 0, 0)),
+	)
+	attentions, err := device.SettleAfterAttach(5 * time.Second)
+	if err != nil || attentions != 2 {
+		t.Fatalf("SettleAfterAttach = %d, %v", attentions, err)
+	}
+	for i, cdb := range [][]byte{{0, 0, 0, 0, 0, 0}, {0x03, 0, 0, 0, scsi.MaxSenseData, 0}} {
+		if !bytes.Equal(port.sent[i][15:21], cdb) {
+			t.Fatalf("CBW %d = % x", i, port.sent[i])
+		}
+	}
+	port.done()
+}
+
+func TestSettleAfterAttachStopsAtNoMedium(t *testing.T) {
+	device, port := scripted(t,
+		out(), in(csw(1, 0, 1)), out(), in(fixedSense(0x02, 0x3a, 0x00)), in(csw(2, scsi.MaxSenseData-18, 0)),
+	)
+	if attentions, err := device.SettleAfterAttach(5 * time.Second); err != nil || attentions != 0 {
+		t.Fatalf("SettleAfterAttach = %d, %v", attentions, err)
 	}
 	port.done()
 }

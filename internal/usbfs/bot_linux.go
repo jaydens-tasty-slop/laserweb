@@ -202,6 +202,49 @@ func (d *Device) Inquiry() (deviceType uint8, vendor, product string, err error)
 	return data[0] & 0x1f, trim(data[8:16]), trim(data[16:32]), nil
 }
 
+// SettleAfterAttach clears the conditions a drive reports on its first
+// commands after it is attached: UNIT ATTENTION (power-on reset, media
+// changed) and NOT READY while it becomes ready. Outside the browser command
+// path, it issues only TEST UNIT READY and REQUEST SENSE until the drive is
+// ready, reports anything else (such as no medium), or the budget ends.
+// Otherwise each one-time attention would invalidate the media generation of
+// the first browser session and fail its probe.
+func (d *Device) SettleAfterAttach(budget time.Duration) (attentions int, err error) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	deadline := time.Now().Add(budget)
+	for time.Now().Before(deadline) {
+		if d.closed || d.broken {
+			return attentions, errors.New("usbfs: device unavailable")
+		}
+		result, err := d.transact([]byte{0, 0, 0, 0, 0, 0}, nil, 10000)
+		if err != nil {
+			return attentions, err
+		}
+		if result.status == 0 {
+			return attentions, nil
+		}
+		raw, err := d.requestSense(10000)
+		if err != nil {
+			return attentions, err
+		}
+		sense, ok := scsi.ParseSense(raw)
+		clear(raw)
+		switch {
+		case ok && sense.Key == 0x06:
+			attentions++
+		case ok && sense.Key == 0x02 && sense.ASC == 0x04 && sense.ASCQ == 0x01:
+			time.Sleep(becomingReadyPoll)
+		default:
+			return attentions, nil
+		}
+	}
+	return attentions, nil
+}
+
+// becomingReadyPoll paces TEST UNIT READY while the drive spins up.
+var becomingReadyPoll = 250 * time.Millisecond
+
 type transaction struct {
 	status      byte
 	transferred uint32
