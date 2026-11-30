@@ -13,6 +13,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"syscall"
 )
 
 var ErrExcessPrivilege = errors.New("processsecurity: excess privilege")
@@ -32,9 +33,40 @@ func CheckCurrent() error {
 	return CheckStatus(effectiveUID, effectiveGID, status)
 }
 
+// androidAppFirstUID is AID_APP_START: Android assigns every installed app a
+// UID at or above it.
+const androidAppFirstUID = 10000
+
+// CheckAndroidApp is the credential check for laserwebd started by an Android
+// app from its own native-library directory. The zygote fixes the app's
+// UIDs, GIDs and sandbox supplementary groups, and an app process cannot
+// change them, so the groups are not checked. It sets no_new_privs on every
+// thread, then requires a fixed app UID, a fixed GID, no capabilities in any
+// set and no_new_privs.
+func CheckAndroidApp() error {
+	const prSetNoNewPrivs = 38
+	if _, _, errno := syscall.AllThreadsSyscall(syscall.SYS_PRCTL, prSetNoNewPrivs, 1, 0); errno != 0 {
+		return rejectf("set no_new_privs: %v", errno)
+	}
+	effectiveUID, effectiveGID := os.Geteuid(), os.Getegid()
+	if effectiveUID < androidAppFirstUID {
+		return rejectf("UID %d is not an Android app UID", effectiveUID)
+	}
+	status, err := os.Open("/proc/self/status")
+	if err != nil {
+		return rejectf("open /proc/self/status: %v", err)
+	}
+	defer status.Close()
+	return checkStatus(effectiveUID, effectiveGID, status, true)
+}
+
 // CheckStatus exposes the parser for deterministic tests. The supplied IDs
 // must be the process's independently obtained effective IDs.
 func CheckStatus(effectiveUID, effectiveGID int, status io.Reader) error {
+	return checkStatus(effectiveUID, effectiveGID, status, false)
+}
+
+func checkStatus(effectiveUID, effectiveGID int, status io.Reader, appSandboxGroups bool) error {
 	if effectiveUID <= 0 || effectiveGID <= 0 || uint64(effectiveUID) > math.MaxUint32 ||
 		uint64(effectiveGID) > math.MaxUint32 || status == nil {
 		return rejectf("cannot establish non-root effective credentials")
@@ -58,6 +90,9 @@ func CheckStatus(effectiveUID, effectiveGID int, status io.Reader) error {
 				return err
 			}
 		case "Groups":
+			if appSandboxGroups {
+				break
+			}
 			for _, encoded := range fields[1:] {
 				value, err := strconv.ParseUint(encoded, 10, 32)
 				if err != nil || value == 0 || uint32(value) != uint32(effectiveGID) {

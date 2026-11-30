@@ -22,11 +22,13 @@ import (
 
 	"laserweb/internal/control"
 	"laserweb/internal/deviceidentity"
+	"laserweb/internal/drive"
 	"laserweb/internal/processsecurity"
 	"laserweb/internal/scsi"
 	"laserweb/internal/server"
 	"laserweb/internal/sgio"
 	"laserweb/internal/transport"
+	"laserweb/internal/usbfs"
 )
 
 const (
@@ -52,6 +54,12 @@ type config struct {
 	maxDataIn         uint64
 	physicalReadBytes uint64
 	drive             deviceidentity.ConfiguredDrive
+	usbfsSocket       string
+}
+
+// physical reports whether any physical-drive backend is configured.
+func (c config) physical() bool {
+	return c.drive.Physical() || c.usbfsSocket != ""
 }
 
 func main() {
@@ -85,6 +93,7 @@ func parseConfig(arguments []string) (config, error) {
 	flags.StringVar(&cfg.drive.ByIDPath, "drive-by-id", "", "physical mode: exact /dev/disk/by-id name")
 	flags.StringVar(&cfg.drive.BSGPath, "drive-bsg", "", "physical mode: exact /dev/bsg/H:C:T:L node, for kernels without sr/sg (ChromeOS Linux)")
 	flags.StringVar(&cfg.drive.SGPath, "drive-sg", "", "physical mode: exact /dev/sgN node, for kernels with sg but no sr (Android)")
+	flags.StringVar(&cfg.usbfsSocket, "drive-usbfs-socket", "", "physical mode: abstract Unix socket on which the parent Android app hands over its claimed USB drive")
 	flags.StringVar(&cfg.drive.Vendor, "drive-vendor", "", "physical mode: optional exact sysfs vendor")
 	flags.StringVar(&cfg.drive.Model, "drive-model", "", "physical mode: optional exact sysfs model")
 	flags.StringVar(&cfg.drive.Revision, "drive-revision", "", "physical mode: optional exact sysfs revision")
@@ -101,7 +110,7 @@ func parseConfig(arguments []string) (config, error) {
 	devMediaFlag := false
 	flags.Visit(func(candidate *flag.Flag) {
 		switch candidate.Name {
-		case "max-data-in", "physical-read-bytes", "drive-by-id", "drive-bsg", "drive-sg", "drive-vendor", "drive-model", "drive-revision", "drive-sysfs":
+		case "max-data-in", "physical-read-bytes", "drive-by-id", "drive-bsg", "drive-sg", "drive-usbfs-socket", "drive-vendor", "drive-model", "drive-revision", "drive-sysfs":
 			physicalFlag = true
 		case "dev-image":
 			devImageFlag = true
@@ -114,8 +123,11 @@ func parseConfig(arguments []string) (config, error) {
 	if cfg.trustedHomeAutoPair && cfg.pairCodeSet {
 		return config{}, errors.New("-trusted-home-auto-pair and -pair-code are mutually exclusive")
 	}
-	if !cfg.drive.Physical() && physicalFlag {
-		return config{}, errors.New("physical-drive flags require a nonempty -drive-by-id, -drive-bsg or -drive-sg")
+	if !cfg.physical() && physicalFlag {
+		return config{}, errors.New("physical-drive flags require a nonempty -drive-by-id, -drive-bsg, -drive-sg or -drive-usbfs-socket")
+	}
+	if cfg.usbfsSocket != "" && cfg.drive != (deviceidentity.ConfiguredDrive{}) {
+		return config{}, errors.New("-drive-usbfs-socket excludes the other drive and sysfs constraint flags")
 	}
 	if devImageFlag && cfg.devImage == "" {
 		return config{}, errors.New("-dev-image requires a nonempty path")
@@ -126,7 +138,7 @@ func parseConfig(arguments []string) (config, error) {
 	if devMediaFlag && cfg.devImage == "" {
 		return config{}, errors.New("-dev-media requires -dev-image")
 	}
-	if cfg.devImage != "" && cfg.drive.Physical() {
+	if cfg.devImage != "" && cfg.physical() {
 		return config{}, errors.New("-dev-image and a physical drive are mutually exclusive")
 	}
 	return cfg, nil
@@ -153,7 +165,7 @@ func run(cfg config) error {
 		Backend: "fake", Vendor: "LASERWEB", Model: "DETERMINISTIC FAKE",
 		MaxDataInBytes: maxDataIn, Fake: true,
 	}
-	if !cfg.drive.Physical() {
+	if !cfg.physical() {
 		generation, err = randomGeneration()
 		if err != nil {
 			return err
@@ -177,12 +189,25 @@ func run(cfg config) error {
 		}
 		device = fake
 	} else {
-		if err := processsecurity.CheckCurrent(); err != nil {
-			return fmt.Errorf("refuse privileged physical-mode daemon: %w", err)
-		}
-		physical, identity, err := openPhysicalDrive(cfg.drive)
-		if err != nil {
-			return err
+		var physical physicalAdapter
+		if cfg.usbfsSocket != "" {
+			if err := processsecurity.CheckAndroidApp(); err != nil {
+				return fmt.Errorf("refuse privileged physical-mode daemon: %w", err)
+			}
+			usbDevice, info, err := openUSBFSDrive(cfg.usbfsSocket, uint32(cfg.maxDataIn))
+			if err != nil {
+				return err
+			}
+			physical, deviceInfo = usbDevice, info
+		} else {
+			if err := processsecurity.CheckCurrent(); err != nil {
+				return fmt.Errorf("refuse privileged physical-mode daemon: %w", err)
+			}
+			sgDevice, identity, err := openPhysicalDrive(cfg.drive)
+			if err != nil {
+				return err
+			}
+			physical, deviceInfo = sgDevice, physicalDeviceInfo(identity, uint32(cfg.maxDataIn))
 		}
 		defer func() {
 			if closeErr := physical.Close(); closeErr != nil {
@@ -198,7 +223,6 @@ func run(cfg config) error {
 		if err != nil {
 			return err
 		}
-		deviceInfo = physicalDeviceInfo(identity, maxDataIn)
 	}
 
 	machine, err := scsi.NewMachine(maxDataIn)
@@ -314,8 +338,8 @@ func validateConfig(cfg *config) error {
 	if cfg.pairCode != "" && (len(cfg.pairCode) < 16 || len(cfg.pairCode) > 128) {
 		return errors.New("explicit pairing code must contain 16 to 128 characters")
 	}
-	if cfg.devImage != "" && cfg.drive.Physical() {
-		return errors.New("-dev-image and -drive-by-id are mutually exclusive")
+	if cfg.devImage != "" && cfg.physical() {
+		return errors.New("-dev-image and a physical drive are mutually exclusive")
 	}
 	if cfg.devMedia == "" {
 		cfg.devMedia = "dvd"
@@ -379,9 +403,14 @@ func validateConfig(cfg *config) error {
 			return errors.New("TLS mode requires both -tls-cert and -tls-key")
 		}
 	}
-	if cfg.drive.Physical() {
-		if err := deviceidentity.ValidateConfigured(cfg.drive); err != nil {
-			return err
+	if cfg.usbfsSocket != "" && !usbfs.ValidSocketName(cfg.usbfsSocket) {
+		return errors.New("-drive-usbfs-socket must be 16 to 96 lowercase letters, digits, '-' or '.'")
+	}
+	if cfg.physical() {
+		if cfg.drive.Physical() {
+			if err := deviceidentity.ValidateConfigured(cfg.drive); err != nil {
+				return err
+			}
 		}
 		if cfg.maxDataIn < uint64(scsi.LogicalBlockSize) || cfg.maxDataIn > uint64(scsi.MaxDataIn) ||
 			cfg.maxDataIn%uint64(scsi.LogicalBlockSize) != 0 {
@@ -500,4 +529,37 @@ func behindTLSProxy(next http.Handler) http.Handler {
 		r.TLS = state
 		next.ServeHTTP(w, r)
 	})
+}
+
+// physicalAdapter is a drive backend the leased-drive broker can own.
+type physicalAdapter interface {
+	drive.Adapter
+	Close() error
+}
+
+// openUSBFSDrive receives the drive the parent Android app claimed, and
+// requires it to answer INQUIRY as an optical (PDT 5) device.
+func openUSBFSDrive(socket string, maxDataIn uint32) (*usbfs.Device, server.DeviceInfo, error) {
+	device, err := usbfs.Receive(socket)
+	if err != nil {
+		return nil, server.DeviceInfo{}, err
+	}
+	deviceType, vendor, product, err := device.Inquiry()
+	if err != nil {
+		_ = device.Close()
+		return nil, server.DeviceInfo{}, fmt.Errorf("identify USB drive: %w", err)
+	}
+	if deviceType != 5 {
+		_ = device.Close()
+		return nil, server.DeviceInfo{}, fmt.Errorf("USB device is not an optical drive (PDT %d)", deviceType)
+	}
+	if vendor == "" {
+		vendor = "CONFIGURED"
+	}
+	if product == "" {
+		product = "CONFIGURED OPTICAL DRIVE"
+	}
+	return device, server.DeviceInfo{
+		Backend: "usbfs", Vendor: vendor, Model: product, MaxDataInBytes: maxDataIn,
+	}, nil
 }

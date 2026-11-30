@@ -116,7 +116,7 @@ func New(options Options) (*Server, error) {
 	if options.Device.MaxDataInBytes == 0 {
 		options.Device.MaxDataInBytes = 128 * 1024
 	}
-	if (options.Device.Backend != "fake" && options.Device.Backend != "sgio") ||
+	if (options.Device.Backend != "fake" && options.Device.Backend != "sgio" && options.Device.Backend != "usbfs") ||
 		options.Device.Vendor == "" || options.Device.Model == "" ||
 		options.Device.MaxDataInBytes < 2048 || options.Device.MaxDataInBytes > protocol.MaxDataInBytes ||
 		options.Device.MaxDataInBytes%2048 != 0 ||
@@ -324,7 +324,7 @@ func (s *Server) drives(w http.ResponseWriter, r *http.Request) {
 	state := "available"
 	if generation.IsZero() {
 		state = "faulted"
-		if s.device.Backend == "sgio" {
+		if s.device.Backend == "sgio" || s.device.Backend == "usbfs" {
 			state = "probe-required"
 		}
 	}
