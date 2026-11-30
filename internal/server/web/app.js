@@ -3926,15 +3926,29 @@ document.addEventListener("focusin", event => {
 document.addEventListener("fullscreenchange", handleFullscreenChange);
 
 // The Android app opens the player in a Chrome Custom Tab, which cannot hide
-// Chrome's toolbar, so it asks for ?immersive=1: the first tap anywhere puts
-// the whole page in fullscreen (a user gesture is required), hiding the
-// toolbar and the system bars. Back leaves fullscreen; the next tap returns.
+// Chrome's toolbar, so it asks for ?immersive=1: a tap on the page puts the
+// whole document in fullscreen, hiding the toolbar and the system bars. Back
+// leaves fullscreen; the next tap returns.
+//
+// The request runs on click, after the tap's own handlers (a touch pointerdown
+// carries no user activation), and never while a dialog is open or for taps on
+// form controls: a document that enters fullscreen after a modal dialog opened
+// covers it in the top layer and leaves the page inert. If fullscreen changes
+// anyway, open modal dialogs are re-shown above it.
 if (new URLSearchParams(location.search ?? "").get("immersive") === "1" &&
     document.fullscreenEnabled !== false && typeof document.documentElement.requestFullscreen === "function") {
-  document.addEventListener("pointerdown", event => {
-    if (document.fullscreenElement || event.target?.closest?.("#fullscreen")) return;
+  document.addEventListener("click", event => {
+    if (document.fullscreenElement || document.querySelector("dialog[open]") ||
+        event.target?.closest?.("dialog, select, input, label, #fullscreen")) return;
     document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
-  }, { capture: true });
+  });
+  document.addEventListener("fullscreenchange", () => {
+    for (const dialog of document.querySelectorAll("dialog[open]")) {
+      if (!dialog.matches(":modal")) continue;
+      dialog.close();
+      dialog.showModal();
+    }
+  });
 }
 addEventListener("resize", fitVideoCanvas);
 cancelButton.addEventListener("click", () => {
