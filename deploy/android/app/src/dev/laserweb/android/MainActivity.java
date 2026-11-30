@@ -105,40 +105,6 @@ public final class MainActivity extends Activity {
             return WindowInsets.CONSUMED;
         });
 
-        web = new WebView(this);
-        web.setBackgroundColor(0xff000000);
-        WebSettings settings = web.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setMediaPlaybackRequiresUserGesture(false);
-        settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(false);
-        WebView.setWebContentsDebuggingEnabled(true);
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                // Keep the WebView on the local player.
-                return !request.getUrl().toString().startsWith(ORIGIN + "/");
-            }
-        });
-        web.setWebChromeClient(new WebChromeClient() {
-            @Override
-            public void onShowCustomView(View view, CustomViewCallback callback) {
-                enterFullscreen(view, callback);
-            }
-
-            @Override
-            public void onHideCustomView() {
-                exitFullscreen();
-            }
-
-            @Override
-            public boolean onConsoleMessage(ConsoleMessage message) {
-                Log.i(TAG, "page: " + message.message());
-                return true;
-            }
-        });
-
         status = new TextView(this);
         status.setTextColor(0xffd8d8d8);
         status.setTextSize(18);
@@ -150,7 +116,6 @@ public final class MainActivity extends Activity {
             }
         });
 
-        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         root.addView(status, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
 
@@ -184,7 +149,9 @@ public final class MainActivity extends Activity {
             }
             connection.close();
         }
-        web.destroy();
+        if (web != null) {
+            web.destroy();
+        }
         super.onDestroy();
     }
 
@@ -377,8 +344,50 @@ public final class MainActivity extends Activity {
             return;
         }
         pageLoaded = true;
+        createWebView();
         status.setVisibility(View.GONE);
         web.loadUrl(ORIGIN + "/");
+    }
+
+    /**
+     * Creates the fallback WebView only when no Custom Tabs browser exists, so
+     * the normal path leaves no WebView profile in the app's data directory.
+     */
+    private void createWebView() {
+        web = new WebView(this);
+        web.setBackgroundColor(0xff000000);
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        WebView.setWebContentsDebuggingEnabled(true);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                // Keep the WebView on the local player.
+                return !request.getUrl().toString().startsWith(ORIGIN + "/");
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onShowCustomView(View view, CustomViewCallback callback) {
+                enterFullscreen(view, callback);
+            }
+
+            @Override
+            public void onHideCustomView() {
+                exitFullscreen();
+            }
+
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                Log.i(TAG, "page: " + message.message());
+                return true;
+            }
+        });
+        root.addView(web, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     private void show(String text) {
