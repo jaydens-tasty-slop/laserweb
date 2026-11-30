@@ -61,3 +61,31 @@ func TestCheckStatusRejectsPrivilegeRegainAndMalformedSnapshots(t *testing.T) {
 type errorReader struct{}
 
 func (errorReader) Read([]byte) (int, error) { return 0, errors.New("status unavailable") }
+
+const androidAppStatus = "Uid:\t10051\t10051\t10051\t10051\n" +
+	"Gid:\t10051\t10051\t10051\t10051\n" +
+	"Groups:\t3003 9997 20051 50051\n" +
+	"CapInh:\t0000000000000000\n" +
+	"CapPrm:\t0000000000000000\n" +
+	"CapEff:\t0000000000000000\n" +
+	"CapBnd:\t0000000000000000\n" +
+	"CapAmb:\t0000000000000000\n" +
+	"NoNewPrivs:\t1\n"
+
+func TestCheckStatusAndroidAppSandboxGroups(t *testing.T) {
+	if err := checkStatus(10051, 10051, strings.NewReader(androidAppStatus), true); err != nil {
+		t.Fatal(err)
+	}
+	if err := CheckStatus(10051, 10051, strings.NewReader(androidAppStatus)); !errors.Is(err, ErrExcessPrivilege) {
+		t.Fatalf("host check accepted sandbox groups: %v", err)
+	}
+	for name, status := range map[string]string{
+		"capability":     strings.Replace(androidAppStatus, "CapEff:\t0000000000000000", "CapEff:\t0000000000000400", 1),
+		"no NNP":         strings.Replace(androidAppStatus, "NoNewPrivs:\t1", "NoNewPrivs:\t0", 1),
+		"saved root uid": strings.Replace(androidAppStatus, "Uid:\t10051\t10051\t10051\t10051", "Uid:\t10051\t10051\t0\t10051", 1),
+	} {
+		if err := checkStatus(10051, 10051, strings.NewReader(status), true); !errors.Is(err, ErrExcessPrivilege) {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}

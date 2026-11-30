@@ -37,7 +37,10 @@ javac -source 8 -target 8 -Xlint:-options -bootclasspath "$PLATFORM:$BT/core-lam
 "$BT/d8" --release --min-api 30 --lib "$PLATFORM" --output "$WORK/apk" \
 	$(find "$WORK/classes" -name '*.class')
 
-(cd "$WORK/apk" && zip -q -r "$WORK/unsigned.apk" classes.dex lib)
+# Fixed timestamps and entry order keep the APK byte-for-byte reproducible for
+# the same sources, toolchains and signing key.
+find "$WORK/apk" -exec touch -h -d 1981-01-01T00:00:00Z {} +
+(cd "$WORK/apk" && TZ=UTC zip -X -q -D "$WORK/unsigned.apk" classes.dex lib/arm64-v8a/liblaserwebd.so)
 "$BT/zipalign" -f -P 16 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
 
 if [ ! -f "$KEYSTORE" ]; then
@@ -48,4 +51,5 @@ fi
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
 	--out "$OUT/laserweb.apk" "$WORK/aligned.apk"
 "$BT/apksigner" verify "$OUT/laserweb.apk"
-ls -l "$OUT/laserweb.apk"
+unzip -p "$OUT/laserweb.apk" lib/arm64-v8a/liblaserwebd.so | sha256sum | sed 's/-$/lib\/arm64-v8a\/liblaserwebd.so/'
+sha256sum "$OUT/laserweb.apk"

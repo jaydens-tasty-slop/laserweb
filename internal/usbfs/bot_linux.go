@@ -71,10 +71,22 @@ func (e Endpoints) valid() bool {
 	return e.Interface < 256 && e.In&0x80 != 0 && e.In < 0x90 && e.Out&0x80 == 0 && e.Out > 0 && e.Out < 0x10
 }
 
+// port is the USB transfer surface the Bulk-Only protocol needs; usbfsPort is
+// the real one, and tests substitute a scripted device.
+type port interface {
+	bulk(endpoint uint32, buffer []byte, timeoutMS uint32) (int, error)
+	clearHalt(endpoint uint32) error
+	control(requestType, request uint8, value, index uint16, timeoutMS uint32) error
+	close() error
+}
+
+// usbfsPort issues transfers on one usbfs descriptor.
+type usbfsPort struct{ fd int }
+
 // Device owns one usbfs descriptor. Execute and Close are serialized.
 type Device struct {
 	mu     sync.Mutex
-	fd     int
+	port   port
 	ep     Endpoints
 	tag    uint32
 	closed bool
@@ -98,7 +110,7 @@ func Adopt(fd int, ep Endpoints) (*Device, error) {
 		return nil, errors.New("usbfs: descriptor is not a USB device node")
 	}
 	syscall.CloseOnExec(fd)
-	return &Device{fd: fd, ep: ep}, nil
+	return &Device{port: usbfsPort{fd: fd}, ep: ep}, nil
 }
 
 // Close releases the descriptor. The app that claimed the interface keeps its
@@ -110,7 +122,7 @@ func (d *Device) Close() error {
 		return nil
 	}
 	d.closed = true
-	return syscall.Close(d.fd)
+	return d.port.close()
 }
 
 // Execute implements drive.Adapter.
@@ -210,7 +222,7 @@ func (d *Device) transact(cdb, data []byte, timeoutMS uint32) (transaction, erro
 	cbw[13] = 0 // LUN
 	cbw[14] = byte(len(cdb))
 	copy(cbw[15:], cdb)
-	if n, err := d.bulk(d.ep.Out, cbw[:], timeoutMS); err != nil || n != cbwLength {
+	if n, err := d.port.bulk(d.ep.Out, cbw[:], timeoutMS); err != nil || n != cbwLength {
 		d.recover()
 		if err == nil {
 			err = syscall.EIO
@@ -221,13 +233,13 @@ func (d *Device) transact(cdb, data []byte, timeoutMS uint32) (transaction, erro
 	var transferred uint32
 	for transferred < uint32(len(data)) {
 		want := min(uint32(len(data))-transferred, chunkBytes)
-		n, err := d.bulk(d.ep.In, data[transferred:transferred+want], timeoutMS)
+		n, err := d.port.bulk(d.ep.In, data[transferred:transferred+want], timeoutMS)
 		if n > 0 {
 			transferred += uint32(n)
 		}
 		if errors.Is(err, syscall.EPIPE) {
 			// The device stalled the data phase; clear it and read the CSW.
-			_ = d.clearHalt(d.ep.In)
+			_ = d.port.clearHalt(d.ep.In)
 			break
 		}
 		if err != nil {
@@ -240,10 +252,10 @@ func (d *Device) transact(cdb, data []byte, timeoutMS uint32) (transaction, erro
 	}
 
 	var csw [cswLength]byte
-	n, err := d.bulk(d.ep.In, csw[:], timeoutMS)
+	n, err := d.port.bulk(d.ep.In, csw[:], timeoutMS)
 	if errors.Is(err, syscall.EPIPE) {
-		_ = d.clearHalt(d.ep.In)
-		n, err = d.bulk(d.ep.In, csw[:], timeoutMS)
+		_ = d.port.clearHalt(d.ep.In)
+		n, err = d.port.bulk(d.ep.In, csw[:], timeoutMS)
 	}
 	if err != nil || n != cswLength ||
 		binary.LittleEndian.Uint32(csw[0:]) != cswSignature ||
@@ -277,12 +289,12 @@ func (d *Device) requestSense(timeoutMS uint32) ([]byte, error) {
 // recover performs Bulk-Only reset recovery: a class-specific reset of the
 // interface, then clearing both bulk endpoints.
 func (d *Device) recover() {
-	if err := d.control(0x21, 0xff, 0, uint16(d.ep.Interface), 5000); err != nil {
+	if err := d.port.control(0x21, 0xff, 0, uint16(d.ep.Interface), 5000); err != nil {
 		d.broken = true
 		return
 	}
-	errIn := d.clearHalt(d.ep.In)
-	errOut := d.clearHalt(d.ep.Out)
+	errIn := d.port.clearHalt(d.ep.In)
+	errOut := d.port.clearHalt(d.ep.Out)
 	if errIn != nil || errOut != nil {
 		d.broken = true
 	}
@@ -304,12 +316,12 @@ func (d *Device) transportFailure(err error) scsi.Completion {
 	return failed(scsi.TransportFailureIOCTL, errno)
 }
 
-func (d *Device) bulk(endpoint uint32, buffer []byte, timeoutMS uint32) (int, error) {
+func (p usbfsPort) bulk(endpoint uint32, buffer []byte, timeoutMS uint32) (int, error) {
 	transfer := bulkTransfer{endpoint: endpoint, length: uint32(len(buffer)), timeout: timeoutMS}
 	if len(buffer) > 0 {
 		transfer.data = unsafe.Pointer(&buffer[0])
 	}
-	n, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(d.fd), usbdevfsBulk, uintptr(unsafe.Pointer(&transfer)))
+	n, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(p.fd), usbdevfsBulk, uintptr(unsafe.Pointer(&transfer)))
 	runtime.KeepAlive(buffer)
 	if errno != 0 {
 		return 0, errno
@@ -317,22 +329,24 @@ func (d *Device) bulk(endpoint uint32, buffer []byte, timeoutMS uint32) (int, er
 	return int(n), nil
 }
 
-func (d *Device) clearHalt(endpoint uint32) error {
-	_, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(d.fd), usbdevfsClearHalt, uintptr(unsafe.Pointer(&endpoint)))
+func (p usbfsPort) clearHalt(endpoint uint32) error {
+	_, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(p.fd), usbdevfsClearHalt, uintptr(unsafe.Pointer(&endpoint)))
 	if errno != 0 {
 		return errno
 	}
 	return nil
 }
 
-func (d *Device) control(requestType, request uint8, value, index uint16, timeoutMS uint32) error {
+func (p usbfsPort) control(requestType, request uint8, value, index uint16, timeoutMS uint32) error {
 	transfer := controlTransfer{requestType: requestType, request: request, value: value, index: index, timeout: timeoutMS}
-	_, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(d.fd), usbdevfsControl, uintptr(unsafe.Pointer(&transfer)))
+	_, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(p.fd), usbdevfsControl, uintptr(unsafe.Pointer(&transfer)))
 	if errno != 0 {
 		return errno
 	}
 	return nil
 }
+
+func (p usbfsPort) close() error { return syscall.Close(p.fd) }
 
 func failed(failure scsi.TransportFailure, errno syscall.Errno) scsi.Completion {
 	return scsi.Completion{Failure: failure, OSErrno: uint32(errno)}

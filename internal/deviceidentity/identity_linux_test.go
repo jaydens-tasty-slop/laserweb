@@ -834,3 +834,46 @@ func TestLinuxDeviceNumberDecoding(t *testing.T) {
 		}
 	}
 }
+
+func TestOpenDirectSGNeedsNoBlockSibling(t *testing.T) {
+	f, configured := configuredFixture(t)
+	remove(t, f.blockRoot)
+	remove(t, f.byID)
+	config := ConfiguredDrive{SGPath: "/dev/sg2", Vendor: configured.Vendor, Model: configured.Model, SysfsPath: f.device}
+	file, identity, err := f.resolver.OpenConfigured(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	if identity.SGName != "sg2" || identity.SGPath != f.node || identity.BlockName != "" ||
+		identity.Vendor != "LASER WEB" || identity.Model != "OPTICAL MODEL" || identity.SysfsDevice != f.device {
+		t.Fatalf("identity = %+v", identity)
+	}
+
+	write(t, filepath.Join(f.device, "type"), "0\n")
+	if _, _, err := f.resolver.OpenConfigured(config); !errors.Is(err, ErrNotOptical) {
+		t.Fatalf("PDT 0 error = %v", err)
+	}
+	write(t, filepath.Join(f.device, "type"), "5\n")
+	config.Vendor = "OTHER"
+	if _, _, err := f.resolver.OpenConfigured(config); !errors.Is(err, ErrConstraint) {
+		t.Fatalf("vendor constraint error = %v", err)
+	}
+}
+
+func TestValidateDirectSGPath(t *testing.T) {
+	for _, config := range []ConfiguredDrive{
+		{SGPath: "/dev/sr0"},
+		{SGPath: "/dev/sg2/../sg3"},
+		{SGPath: "/dev/bsg/sg2"},
+		{SGPath: "/dev/sg2", ByIDPath: "/dev/disk/by-id/drive"},
+		{SGPath: "/dev/sg2", BSGPath: "/dev/bsg/0:0:0:0"},
+	} {
+		if err := ValidateConfigured(config); !errors.Is(err, ErrConfiguredPath) {
+			t.Errorf("ValidateConfigured(%+v) = %v", config, err)
+		}
+	}
+	if err := ValidateConfigured(ConfiguredDrive{SGPath: "/dev/sg0"}); err != nil {
+		t.Fatal(err)
+	}
+}
