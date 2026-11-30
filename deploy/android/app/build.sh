@@ -1,8 +1,13 @@
 #!/bin/sh
 # Build the no-root LASERWEB APK without Gradle: laserwebd (pure Go, arm64)
-# rides in lib/arm64-v8a/liblaserwebd.so, and one Java activity shows the
-# player in a WebView. Needs an Android SDK platform and build-tools, a JDK,
-# Go, and zip. Output: bin/android/laserweb.apk (bin/ is gitignored).
+# rides in lib/arm64-v8a/liblaserwebd.so, and one Java activity hands it the
+# USB drive and opens the player in a Chrome Custom Tab. Needs an Android SDK
+# platform and build-tools, a JDK, Go, and zip. Output: bin/android/laserweb.apk
+# (bin/ is gitignored).
+#
+# Signing: KEYSTORE (PKCS12), KEYSTORE_PASS and KEY_ALIAS select the key. If
+# KEYSTORE does not exist, a new key is generated there, so a build without a
+# release key still produces an installable APK.
 set -eu
 
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
@@ -15,6 +20,9 @@ REPO=$(cd "$HERE/../../.." && pwd)
 OUT=${OUT:-$REPO/bin/android}
 WORK=$OUT/work
 KEYSTORE=${KEYSTORE:-$HOME/.android/laserweb-debug.keystore}
+KEYSTORE_PASS=${KEYSTORE_PASS:-android}
+KEY_ALIAS=${KEY_ALIAS:-laserweb}
+export KEYSTORE_PASS
 
 for need in "$BT/aapt2" "$BT/d8" "$BT/zipalign" "$BT/apksigner" "$PLATFORM"; do
 	[ -e "$need" ] || { echo "missing $need" >&2; exit 1; }
@@ -45,10 +53,11 @@ find "$WORK/apk" -exec touch -h -d 1981-01-01T00:00:00Z {} +
 
 if [ ! -f "$KEYSTORE" ]; then
 	mkdir -p "$(dirname "$KEYSTORE")"
-	keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
-		-alias laserweb -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=LASERWEB debug" >/dev/null
+	keytool -genkeypair -storetype PKCS12 -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASS \
+		-alias "$KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=LASERWEB debug" >/dev/null
 fi
-"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
+	--ks-pass env:KEYSTORE_PASS --key-pass env:KEYSTORE_PASS \
 	--out "$OUT/laserweb.apk" "$WORK/aligned.apk"
 "$BT/apksigner" verify "$OUT/laserweb.apk"
 unzip -p "$OUT/laserweb.apk" lib/arm64-v8a/liblaserwebd.so | sha256sum | sed 's/-$/lib\/arm64-v8a\/liblaserwebd.so/'
