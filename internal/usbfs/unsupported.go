@@ -4,6 +4,7 @@ package usbfs
 
 import (
 	"errors"
+	"time"
 
 	"laserweb/internal/scsi"
 )
@@ -22,5 +23,6 @@ func Receive(string) (*Device, error) { return nil, errUnsupported }
 func (*Device) Execute(scsi.Command) scsi.Completion {
 	return scsi.Completion{Failure: scsi.TransportFailureIOCTL}
 }
-func (*Device) Inquiry() (uint8, string, string, error) { return 0, "", "", errUnsupported }
-func (*Device) Close() error                            { return nil }
+func (*Device) Inquiry() (uint8, string, string, error)      { return 0, "", "", errUnsupported }
+func (*Device) SettleAfterAttach(time.Duration) (int, error) { return 0, errUnsupported }
+func (*Device) Close() error                                 { return nil }
