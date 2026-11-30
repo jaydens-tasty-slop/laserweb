@@ -39,7 +39,7 @@ BINARY := $(BIN_DIR)/laserwebd
 DIST_DIR := dist
 EXTENSION_DIR := $(DIST_DIR)/laserweb-folder-player
 
-.PHONY: help licenses build dist web extension source-tarball run run-image test test-go test-web test-tools container-build container-run container-run-image container-run-drive container-run-drive-lan pi-build pi-deploy pi-smoke pi-dvd-sample pi-status pi-restart pi-stop
+.PHONY: help licenses build dist web extension android source-tarball run run-image test test-go test-web test-tools container-build container-run container-run-image container-run-drive container-run-drive-lan pi-build pi-deploy pi-smoke pi-dvd-sample pi-status pi-restart pi-stop
 
 help:
 	@printf '%s\n' \
@@ -48,6 +48,8 @@ help:
 		'  make dist                   Cross-build laserwebd for linux-amd64 and linux-armv6 into dist/' \
 		'  make web                    Package the static web client as dist/laserweb-web.tar.gz' \
 		'  make extension              Build the ChromeOS folder-player extension (dir + zip) in dist/' \
+		'  make android                Build the no-root Android app (arm64 APK) into dist/' \
+		'                              Needs a JDK and the Android SDK (platform 36, build-tools)' \
 		'  make source-tarball         Fetch the upstream native sources; package them with patches and recipes' \
 		'  make licenses               Regenerate the embedded license page' \
 		'  make run [PORT=8080]        Build and run the fake drive locally' \
@@ -104,6 +106,12 @@ extension:
 
 # Corresponding source for the shipped WebAssembly modules: the pinned upstream
 # GPL/LGPL sources (fetched and hash-checked), our patches, and the recipes.
+android:
+	@mkdir -p "$(DIST_DIR)"
+	OUT="$(CURDIR)/bin/android" deploy/android/app/build.sh
+	cp bin/android/laserweb.apk "$(DIST_DIR)/laserweb-android-arm64.apk"
+	cd "$(DIST_DIR)" && sha256sum laserweb-android-arm64.apk >SHA256SUMS.android
+
 source-tarball:
 	python3 build/wasm/fetch_sources.py
 	python3 build/wasm/verify_vendor.py verify

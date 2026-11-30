@@ -27,10 +27,54 @@ jobs:
       - name: Run make test
         run: make test
 
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    outputs:
+      signing: ${{ steps.key.outputs.signing }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - name: Install Android platform 36 and build-tools 36.1.0
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.1.0" >/dev/null
+      - name: Select the signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          # A stable release key lets each beta install over the last one.
+          # Without it (forks, or before the secret exists) the APK is signed
+          # with a key generated for this run only.
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d >"$RUNNER_TEMP/release.keystore"
+            echo "KEYSTORE=$RUNNER_TEMP/release.keystore" >>"$GITHUB_ENV"
+            echo "signing=release" >>"$GITHUB_OUTPUT"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; signing the APK with a one-off key"
+            echo "KEYSTORE=$RUNNER_TEMP/one-off.keystore" >>"$GITHUB_ENV"
+            echo "signing=one-off" >>"$GITHUB_OUTPUT"
+          fi
+      - name: Build the APK
+        env:
+          BUILD_TOOLS: 36.1.0
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'laserweb' }}
+        run: make android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: laserweb-android
+          path: |
+            dist/laserweb-android-arm64.apk
+            dist/SHA256SUMS.android
+          if-no-files-found: error
+
   build:
     name: Build artifacts
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: test
+    needs: [test, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -51,6 +95,10 @@ jobs:
         run: make extension
       - name: Package the third-party sources and patches
         run: make source-tarball
+      - uses: actions/download-artifact@v8
+        with:
+          name: laserweb-android
+          path: dist
       - uses: actions/upload-artifact@v7
         with:
           name: laserwebd
@@ -77,6 +125,7 @@ jobs:
       - name: Publish a GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          ANDROID_SIGNING: ${{ needs.android.outputs.signing }}
         run: |
           tag="beta-${GITHUB_RUN_NUMBER}"
           files=(
@@ -86,7 +135,13 @@ jobs:
             dist/laserweb-web.tar.gz
             dist/laserweb-folder-player.zip
             dist/laserweb-third-party-sources.tar.xz
+            dist/laserweb-android-arm64.apk
+            dist/SHA256SUMS.android
           )
+          notes="Beta software: expect bugs and breaking changes. Automated build of ${GITHUB_SHA} from master: laserwebd for linux-amd64 and linux-armv6 (with SHA-256 sums), the web client, the ChromeOS folder-player extension, the no-root Android app (arm64 APK; plug a USB drive straight into the phone), and the source of the bundled third-party libraries with LASERWEB's patches."
+          if [ "$ANDROID_SIGNING" != release ]; then
+            notes="$notes This APK is signed with a one-off key: uninstall any earlier LASERWEB APK before installing it."
+          fi
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             # A re-run of the same workflow run replaces its assets.
             gh release upload "$tag" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
@@ -96,5 +151,5 @@ jobs:
               --target "$GITHUB_SHA" \
               --prerelease \
               --title "Beta build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})" \
-              --notes "Beta software: expect bugs and breaking changes. Automated build of ${GITHUB_SHA} from master: laserwebd for linux-amd64 and linux-armv6 (with SHA-256 sums), the web client, the ChromeOS folder-player extension, and the source of the bundled third-party libraries with LASERWEB's patches."
+              --notes "$notes"
           fi
